@@ -128,7 +128,7 @@ Words: Prohlášení vůdců Irské republikánské armády (  IRA )  ,  vydané
         		:modal-strength full-affirmative
             		:ARG0 (s4p5 / person
             			:ARG0-of (s4v1 / vést-006
-            				:aspect generic
+            				:aspect activity
         				:modal-strength full-affirmative
         				:ARG1 (s4i1 / identity-91
         					:aspect state
@@ -1057,7 +1057,7 @@ Words: Předseda strany Sinn Fein ,  politického křídla IRA ,  Gerry Adams v�
             						:refer-number singular))))
             			:ARG3 (s18p9 / person
             				:ARG0-of (s18p1 / předsedat-001
-        			    		:aspect generic
+        			    		:aspect activity
         			    		:modal-strength full-affirmative
         			    		:ARG1 s18p6)
                         	:refer-number singular)))
