@@ -38,6 +38,8 @@ First, create **a timeline**  with all detected **time expressions** and all **e
 
 **Principle**: Try to relate each event to **immediately preceding / following** event or time expression! (Guidelines: "*<u>[if an event is not linked to a time expression]... Often, the most appropriate parent is the event in the immediately preceding line or clause</u>*.")
 
+HH: This point 1) is relevant more in Pass 2 (when looking for a temporal anchor to a given event); 2) turned out to be problematic in practice, esp. because it refers to linear ordering, but it turend out for us that it is mostly ordering in the syntactic tree inside one sentence which seemed to be useful to us, not linear ordering of sentences. And sometimes ordering is not very relevant at all -- even in the Guidelines, it is said that the parent is "often" in the immediately preceding line, but not always. I would leave this point out here and talk about chosing an anchor for events in Pass 2.
+
 Example (from the Guidelines, [Part 4-2-2-3](https://github.com/ufal/umr-guidelines/blob/master/guidelines.md#part-4-2-2-3-causally-related-events)):
 
 - [en] *The opening of the food can prompted my cat to meow* ... first, I open a can (1), and this is a prompt (2) causing my cat to meow (3); thus the annotation should be the following:   
@@ -50,6 +52,11 @@ Example (from the Guidelines, [Part 4-2-2-3](https://github.com/ufal/umr-guideli
   ```
 
 For events related to a time expression, a second annotation specifying its relationship with another event may also be added!!
+
+HH: When creating a timeline, we order the events and temporal expressions on an axis using the information from the document, plus possibly also information that may be left partially unspecified in the text, but it is expected that it should be known to the reader based on extra-linguistic context.
+
+Example: When annotating a newspaper article talking about elections in Brazil, it is likely part of the readers' contextual knowledge that there are two rounds of elections and the temporal expression "říjnové volby" ("October elections") refers to the upcoming first round, even though it is not explicitly specified in the text.  To help with creating the timeline in cases of uncertainty (i.e., despite some information not being explicitly stated in the text), the annotator can look up more information about the described events to get the contextual knowledge.
+
 
 ### Pass 1: Setting up the temporal superstructure
 
@@ -72,11 +79,40 @@ Temporal superstructure represents the top levels of the dependency structure. I
 > **Decision:**  There should be "a generic `:depends-on` relation between all nodes in the temporal superstructure". However, this relation appears only sporadically in the data (typically, "normal" temporal relations are used, see below).  
 > Thus, we will limit its use to concrete absolute time expressions, unless we find contexts where "normal" ones seem to be inadequate.
 
+HH: I would write Pass 1 like this:
+
+Temporal superstructure represents the top levels of the dependency structure. It contains all **temporal expressions (timexs)** in the text and **pre-defined metanodes** and their temporal relations to each other.
+
+To set up the temporal superstructure, proceed like this:
+
+1) Find any tempoal expressions in the text. A temporal expression is an expression whose lexical semantics are related to time (e.g., _May 2015_, _today_, _two days later_, ...). Not all expressions in the text that appear in the sentence-level graph with the ":temporal" relation are necessarily time expressions -- for example, if there is an event with the ":temporal" relation in the sentence-level graph, it is not part of the temporal superstructure, but it is simply treated as an event:
+  
+  ```
+  (s5r1 / říci-009
+    :temporal (s5r4 / vést-rozhovor-013
+        	:aspect activity
+        	:modal-strength full-affirmative))
+  ```
+2) Identify the types of the temporal expressions based on the following table and select the appropriate reference for them, then add the reference metanode to the superstructure.
+  
+  | type                  | reference                                     | relation                 | examples                |
+  | --------------------- | --------------------------------------------- | ------------------------ | ----------------------- |
+  | **concrete absolute** | **`ROOT`**                                    | `:depends-on`            | *May 2015*              |
+  | **concrete relative** | **`DCT`**, other concrete (already annotated) | `:before`, `:after`, ... | *today, two days later* |
+  | **vague**             | **`present/past/future-reference`**           | `:before`, `:after`, ... | *nowadays*              |
+  | unlocatable           | NOT in the temporal structure                 | ---                      | *every month*           |
+
+Concrete absolute timexes are related to the `ROOT` metanode using the relation `:depends-on`, concrete relative timexes are related to the `DCT` metanode using the appropriate relation -- typically, it is either `:before` or `:after` the time of document creation (but `:overlap` and `:contained` are also possible, cf. later for the types of temporal relations). The metanode `present/past/future-reference` is only used for vague time expressions (such as _nowadays_).
+
+Not all sentences need to necessarily have the `DCT` metanode in their superstructure, it is only there is cases where a timex or an event (see Pass 2) needs to be related to it.
+
+
 ### Pass 2: Adding events
 
 Now add all events to the temporal annotation -- **each event** is annotated as **the child of either a time expression** in the superstructure **or another event** (or both). In other words, each event (child) is related to a time expression (which is already anchored) OR to other already anchored event.   
 
-> Guidelines: As a backup (no time expression, no relevant parent event), it should be added to the appropriate tense metanode.    
+> Guidelines: As a backup (no time expression, no relevant parent event), it should be added to the appropriate tense metanode. 
+HH: To this specific point: I feel like it is always possible to at least relate the event to document creation time; if that is the case, I think it is better to use that instead of a tense metanode (present/past/future-reference), because this way it is more contextualized.
 
 Process in the following way: 
 
@@ -90,10 +126,13 @@ Process in the following way:
 - primarily to the referential **time expression**
   
   (a) esp. to those in the same line as the event; 
-  
-  (b) otherwise consider time expressions in other lines in the text);
+  HH: However, not necessarily _all_ events in the same sentence as some time expression need to be related to it, only in cases where the connection is actually made in the sentence. For example: In the sentence "Obohacen o  hlasy poražených kandidátů by ve volbách mohl nakonec i zvítězit a do prezidentského křesla na dalších šest let usednout sám." 'Strengthened by the votes of the defeated candidates, he could ultimately win the election and take the presidential seat himself for the next six years.', it only makes sense to relate the event _usednout_ 'take the seat' to the timex _na dalších šest let_ 'for the next six years', but not the other events (_obohatit_ 'strengthen', _kandidovat_ 'be a candidate', _porazit_ 'defeat', _zvítězit_ 'win', _volit_ 'vote').
+
+
+  (b) otherwise consider time expressions in other lines in the text;
 
 - otherwise consider **another event in the text** (Guidelines: "*Starting with the immediately preceding event in the text and working back through the events in the preceding lines, find an event that is a good parent*"). 
+HH: Linear order in sentences did not turn out to be a good criterion for looking for the anchoring event. Instead: inside the sentence, the syntactic tree structure seemed to be a better clue (i.e., selecting the event that is the parent node of the node corresponding to the event being annotated). Outside of the sentence, simply look at the logical progression of events and their relations in the timeline, because the text may not be narrated chronologically and it is quite common that the author jumps around and makes sidenotes, so that the linear ordering of sentences often is not indicative of a good anchoring event.
   
   The parent must:
   
@@ -104,9 +143,12 @@ Process in the following way:
   (iii) there is a clear temporal relation between the parent event and the child event
 
 - as a backup: if no such timex or event exist, use one of the **metanodes** (e.g., `DCT`).
+HH: see previous point, DCT should be preferred and I think it is almost always possible.
   
-  - In cases when an event overlaps with its referential expression (time or event), its temporal characteristics cannot be inferred. Thus, we should also add its relation to the metanode (typically `DCT`)  to express it explicitly.use one of the following relations: `:contained` (preferred), `:overlap`, `:after`, `:before`.
+  - In cases when an event overlaps with its referential expression (time or event), its temporal characteristics cannot be inferred. Thus, we should also add its relation to the metanode (typically `DCT`)  to express it explicitly. Use one of the following relations: `:contained` (preferred), `:overlap`, `:after`, `:before`.
+
 4. Guidelines: *If an event does get a relation to a time expression, **a second annotation that specifies its relationship with another event may also be added.** This is the case when a set of events are all `:contained` within the same time expression. The first event in the set of events only needs to be linked to the time expression. Subsequent events can receive two temporal annotations: one that relates it to the time expression and one that relates it to another event in the set.*  
+HH: Not only in this case, but also simply if there is a clear temporal relation between the events, they should be linked. This case simply makes it _necessary_ to relate the events to each other, because otherwise their ordering would remain under-specified.
 
 ### Choosing the right temporal relation ("normal" relations)
 
@@ -125,12 +167,15 @@ Process in the following way:
   - use this also for <u>perfectly simultaneous events</u>, 
   
   - for some <u>semi-modals</u> (*dokázat využít*),
+
+  - HH: for some other (not necessarily semi-modal) light-verb constructions that are captured using two event nodes, such as _nastal zvrat_, _nezbylo než podat_,
   
   - <mark>!!! prototypical <u>phase verbs</u> (_začít_) are merged with their lexical verbs !!!</mark>
     
     (_začít křičet_ --> *křičet* with the `:inceptive` aspect value)
   
   - <mark>!!! deverbal nouns captured using the result-of relation (and similar) !!!</mark> 
+  HH: "result-of" is now used for "things" and "states", not for events -- the annotation where a deverbal noun is annotated as "event that is result-of event" is now only annotated as a single "event" -> therefore there is no issue for the temporal annotation
   
   - ... event annotation only with verbs
 
@@ -243,3 +288,4 @@ As suggested by Dan:
 **Further remarks:**
 
 - Markéta: _Na druhém místě je zatím blok Spolehlivý dům ..._ ... the temporal relation _zatím_ seems to depend on `DCT` but I am not sure about the appropriate relation -- what about to reserve `:depends-on` for such cases?
+HH: To me, _zatím_ means "before DCT and also during DCT (although it might change in the future)" -> based on the definitions of temporal relations, this would correspond to "DCT `:contains` zatím"
