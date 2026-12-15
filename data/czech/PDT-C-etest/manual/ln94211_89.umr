@@ -35,9 +35,9 @@ s1p3: 0-0
 
 # document level annotation:
 (s1s0 / sentence
-    :temporal ((document-creation-time :before s1z1)
-               (s1k1 :contained s1z1)
-               (s1k1 :after s1v1)))
+    :temporal ((document-creation-time :before s1z1) # ukotvuju predikát (bez timeexpr.)
+               (s1k1 :contained s1z1)  # zničení je subevent kampaně
+               (s1k1 :after s1v1)))    # kampaň předchází volbám (jen pokud je jen 1 kolo??)
 
 
 ################################################################################
@@ -64,17 +64,15 @@ Words: V brazilském souboji o prezidentský úřad nastal nečekaný zvrat
                                           :refer-number singular
                                           :wiki "Q155"
                                           :name (s2n2 / name :op1 "Brazílie")))
-              :ARG1 (s2z1 / event
-                            :refer-number singular
-                            :ARG1-of (s2z2 / zvrátit-se-001
-                                             :aspect performance
-                                             :modal-strength full-affirmative
-                                             :ARG0 (s2e1 / entity))
+              :ARG1 (s2z1 / zvrátit-se-001
+                            :aspect performance
+                            :modal-strength full-affirmative
+                            :ARG1 (s2e1 / entity))
                             :ARG1-of (s2c1 / čekat-002
                                              :aspect state
                                              :modal-strength full-affirmative
                                              :ARG0 (s2e2 / entity)
-                                             :polarity -))))
+                                             :polarity -)))
 
 # alignment:
 s2p0: 0-0
@@ -85,7 +83,6 @@ s2p1: 5-5
 s2b1: 2-2
 s2n2: 0-0
 s2z1: 9-9
-s2z2: 0-0
 s2e1: 0-0
 s2c1: 8-8
 s2e2: 0-0
@@ -94,11 +91,13 @@ s2e4: 0-0
 
 # document level annotation:
 (s2s0 / sentence
-    :temporal ((s1k1 :overlap s2s1)
-               (s1k1 :contained s2n1)
-               (s1k1 :contained s2z2)
-               (s2n1 :overlap s2z2)
-               (s2z2 :before s2c1))
+    :temporal ((s1z1 :overlap s2n1) # ukotvuju predikát k předchozímu (bez timeexpr.)
+               (document-creation-time :before s2n1)   # ukotvuju predikát k document-creation-time, protože overlap není dostatečný
+               (s2n1 :overlap s2z1) # nastává zvrat (anotuje se sloveso; nikoli event, která je :ARG0-of)
+               (s2z1 :before s2c1)  # před zvratem nebyl čekán
+               (s1k1 :contained s2s1) # souboj součástí kampaně (simultánní)
+               (s1k1 :contained s2n1) # nastání bylo subeventem kampaně
+               (s1k1 :contained s2z1))# zvrat subeventem kampaně
     :coref ((s1p0 :same-entity s2p0)
             (s1z1 :same-event s2z1)))
 
@@ -158,8 +157,8 @@ s4z1: 2-2
 
 # document level annotation:
 (s4s0 / sentence
-    :temporal ((s4s2 :after s2z1)
-               (s4s2 :overlap s4m1)))
+    :temporal ((s4s2 :after s2z1)  # ukotvuju predikát k předchozímu (bez timeexpr.) s4s2=say-91 způsobila zvrat s2z1
+               (s4m1 :contained s4s2))) # mít skrupule subevent 4s2=say-91
 
 
 ################################################################################
@@ -255,14 +254,14 @@ s5z3: 8-8
 
 # document level annotation:
 (s5s0 / sentence
-    :temporal ((document-creation-time :before s5r4)
-               (s5r1 :after s2z1)
-               (s5r4 :overlap s5r1)
-               (s1k1 :overlap s5h1)
-               (s5r4 :after s5z1)
-               (s5z1 :after s5p2)
-               (s5r4 :after s5z2)
-               (s1k1 :overlap s5k2))
+    :temporal (#(s4s2 :overlap s5r1)   # ukotvuju predikát k předchozému (bez timeexpr.) ... NEANOTOVAT, protože jde o koreferenci
+               (document-creation-time :before s5r1)     # ukotvuju predikát l document-creation-time, protože overlap není dostatečný
+               (s5r4 :contained s5r1)  # věty řekl během rozhovoru s5r1 (=uvozovací reporting verb)
+               (s5h1 :contained s5r1)  # RR je ministrem během rozhovoru
+               (s5r1 :after s5z1)      # po řečení zveřejníme
+               (s5z1 :after s5p2)      # po zveřejnění prospějě
+               (s5r1 :after s5z2)      # po rozhovoru zatajíme
+               (s1k1 :overlap s5k2))   # kandiduje a kampaň se překrývají
     :coref ((s5r1 :same-event s4s2)
             (s5r2 :same-entity s4p1)
             (s5b1 :same-entity s2b1)
@@ -280,22 +279,20 @@ Words: Víkendová debata s  přítelem však tak úplně tajná nebyla .
         :aspect state
         :modal-strength full-affirmative
         :clausal-marker (s6v1 / však)
-        :ARG1 (s6d1 / event
-                      :refer-number singular
-                      :result-of (s6d2 / debatovat-001
-                                         :aspect activity
-                                         :modal-strength full-affirmative
-                                         :ARG0 (s6p2 / person
-                                                       :refer-number singular
-                                                       :refer-person 3rd)
-                                         :ARG1 (s6e1 / concept)
-                                         :ARG2 (s6p1 / person
-                                                       :refer-number singular
-                                                       :ARG1-of (s6p3 / přátelit-se
-                                                                        :aspect generic
-                                                                        :modal-strength full-affirmative
-                                                                        :ARG0 s6p2))
-                                                       :temporal (s6v2 / víkendový)))
+        :ARG1 (s6d1 / debatovat-001
+                      :aspect activity
+                      :modal-strength full-affirmative
+                            :ARG0 (s6p2 / person
+                                          :refer-number singular
+                                          :refer-person 3rd)
+                            :ARG1 (s6e1 / event)
+                            :ARG2 (s6p1 / person
+                                          :refer-number singular
+                                          :ARG1-of (s6p3 / přátelit-se
+                                                           :aspect generic
+                                                           :modal-strength full-affirmative
+                                                           :ARG0 s6p2))
+                            :temporal (s6v2 / víkendový))
         :ARG2 (s6t1 / tajný
                       :degree (s6u1 / úplně
                       :degree (s6t2 / tak)))
@@ -305,7 +302,6 @@ Words: Víkendová debata s  přítelem však tak úplně tajná nebyla .
 s6b1: 9-9
 s6v1: 5-5
 s6d1: 2-2
-s6d2: 0-0
 s6p2: 0-0
 s6e1: 0-0
 s6v2: 1-1
@@ -317,11 +313,13 @@ s6t2: 6-6
 
 # document level annotation:
 (s6s0 / sentence
-    :temporal ((document-creation-time :before s6v2)
-               (s6v2 :after s2z1)
-               (s6v2 :overlap s6b1)
-               (s6v2 :contained s6d2)
-               (document-creation-time :overlap s6p3))
+    :temporal ((document-creation-time :depends-on s6v2) # víkend (timeex - superstruktura)
+               (s6v2 :contained s6d1)  # debata byla o víkendu
+               (s6v2 :contained s6b1)  # že nebyla tajná se stalo o víkendu
+               (s6d1 :overlap s6b1)    # že nebyla tajná bylo během debaty
+               (s6v2 :contained s2z1)  # zvrat byl o víkendu
+               (s6d1 :after s2z1)      # zvrat byl po debatě (byl jejím následkem)
+               (s6p3 :contained s6v2)) # víkend spadá do doby, kdy se přátelí
     :coref ((s6d1 :same-event s5r4)
             (s6p2 :same-entity s5r2)))
 
@@ -354,7 +352,7 @@ Words: V  místnosti byl zapnutý mikrofon soukromé televizní společnosti ,  
                                                                         :refer-number singular))))
         :ARG2 (s7z1 / state
                       :result-of (s7z2 / zapnout-001
-                                         :aspect state
+                                         :aspect performance
                                          :modal-strength full-affirmative
                                          :ARG0 (s7e1 / entity)
                                          :ARG1 s7m2)))
@@ -376,11 +374,16 @@ s7i1: 15-15
 
 # document level annotation:
 (s7s0 / sentence
-    :temporal ((document-creation-time :before s7p1)
-               (s7p1 :after s6d2)
-               (s7p1 :overlap s7n1)
-               (s6d2 :overlap s7b1)
-               (s7n1 :after s7z2))
+    :temporal ((document-creation-time :before s7p1)     # předtím (timeex - superstruktura) ... celé období ohrančené shora debatou
+               (s7p1 :overlap s7b1)   # byl zapnutý v celé době "předtím" i během debaty
+               (document-creation-time :before s7b1)     # ukotven predikát (stav "byl zapnutý") k document-creation-time, overlap nestačí
+               (s7p1 :contained s7z2) # zapnutí je ukotveno termínem "předtím"
+               (s7p1 :after s6d1)     # debata se konala po události ukotvené termínem "předtím"
+               (s7p1 :contained s7n1) # natáčení je ukotveno termínem "předtím"
+               (s6d1 :contains s7b1)  # debata v době, kdy zapnutý mikrofon se překrývá s debatou (debata musí být jako rodič)
+               (s7z2 :after s7n1)     # zapnutý mikrofon, pak nahrávali
+               (s6d1 :before s7n1)    # natáčení bylo před debatou
+               (s7z2 :after s7b1))    # kauzální vztah zapnout a být zapnutý
     :coref ((s7m2 :same-entity s1s1)
             (s7m3 :same-entity s5r2)))
 
@@ -404,14 +407,12 @@ Words: Mikrofon posloužil jako štěnice :  upřímné vyznání zároveň s  m
         :op2 (s8v1 / vyslechnout-001
                      :aspect performance
                      :modal-strength full-affirmative
-                     :ARG1 (s8v2 / event
-                                   :refer-number singular
-                                   :result-of (s8v3 / vyznat-se-002
-                                                      :aspect performance
-                                                      :modal-strength full-affirmative
-                                                      :ARG0 (s8m2 / ministr
-                                                                    :refer-number singular)
-                                                      :ARG1 (s8e2 / event))
+                     :ARG1 (s8v2 / vyznat-se-002
+                                   :aspect performance
+                                   :modal-strength full-affirmative
+                                   :ARG0 (s8m2 / ministr
+                                                 :refer-number singular)
+                                                 :ARG1 (s8e2 / event)
                                    :manner (s8u1 / upřímný))
                      :companion (s8p2 / person
                                         :refer-number singular
@@ -420,9 +421,12 @@ Words: Mikrofon posloužil jako štěnice :  upřímné vyznání zároveň s  m
                                                          :modal-strength full-affirmative
                                                          :ARG0 s8m2))
                      :clausal-marker (s8z1 / zároveň)
-                     :place (s8p3 / přenos
-                                    :refer-number singular
-                                    :mod (s8p4 / přímý))
+                     :temporal (s8p3 / přenášet-003
+                                    :aspect activity
+                                    :modal-strength full-affirmative
+                                    :ARG0 (s8e3 / entity)
+                                    :ARG1 (s8e4 / entity)
+                                    :manner (s8p4 / přímý))
                      :clausal-marker (s8i1 / i)
                      :ARG0 (s8d1 / person
                                    :quant 1000000
@@ -441,7 +445,6 @@ s8e1: 0-0
 s8s1: 3-4
 s8v1: 12-12
 s8v2: 7-7
-s8v3: 0-0
 s8e2: 0-0
 s8u1: 6-6
 s8p2: 9-9,11-11
@@ -449,6 +452,8 @@ s8p0: 0-0
 s8m2: 10-10
 s8z1: 8-8
 s8p3: 13-13,15-15
+s8e3: 0-0
+s8e4: 0-0
 s8p4: 14-14
 s8i1: 16-16
 s8d1: 17-17, 19-19
@@ -457,11 +462,14 @@ s8t1: 18-18
 
 # document level annotation:
 (s8s0 / sentence
-    :temporal ((s8p1 :overlap s6d2)
-               (s6d2 :after s8v1)
-               (s8v3 :overlap s8v1)
-               (document-creation-time :overlap s8p0)
-               (s8v1 :overlap s8d2))
+    :temporal ((s6d1 :overlap s8v1) # vyslechli v debatě - ukotvuju predikát k předchozému (bez timeexpr.)
+               (document-creation-time :before s8p1)   # ukotvuju predikát k document-creation-time, protože overlap není dostatečný
+               (s6d1 :overlap s8p1) # posloužil v debatě - ukotvuju predikát k předchozému (bez timeexpr.)
+               (document-creation-time :before s8v1)   # ukotvuju predikát k document-creation-time, protože overlap není dostatečný
+               (s6d1 :overlap s8p3) # přenos se překrýval s debatou
+               (s8v1 :overlap s8v2) # vyznání se překrývá s vyslechnutím
+               (s8d2 :contained s8p3)  # dívání se obsahuje přenos ... nebo je v něm contained? (ne, je gemńerické)
+               (s8p0 :contained s8p3)) # přenos spadá do doby, kdy se přátelí
     :coref ((s8m1 :same-entity s7m2)
             (s8s1 :same-entity s1s1)
             (s8p2 :same-entity s6p1)
@@ -497,8 +505,9 @@ s9p1: 3-5
 
 # document level annotation:
 (s9s0 / sentence
-    :temporal ((s8v1 :after s9z1)
-               (s9p1 :overlap s9z1))
+    :temporal ((s8v1 :after s9z1) # podal demisi poté, co si diváci vyslechli debatu ...  ukotvuju predikát (bez timeexpr.)
+               (document-creation-time :before s9z1) # ukotvuju predikát k document-creation-time, protože overlap není dostatečný
+               (s9p1 :overlap s9z1)) # coplement-taking predicate and its complement (nezbylo než podat)
     :coref ((s9r1 :same-entity s8m2)))
 
 
@@ -522,7 +531,8 @@ s10e2: 0-0
 
 # document level annotation:
 (s10s0 / sentence
-    :temporal ((s9p1 :overlap s10e1))
+    :temporal ((document-creation-time :before s10e1)    # ukotvuju predikát k document-creation-time, protože overlap není dostatečný
+               (s9p1 :overlap s10e1)) # ukotvuju predikát k předchozému (bez timeexpr.)
     :coref ((s10e2 :same-event s9p1)))
 
 
@@ -533,8 +543,8 @@ Index: 1          2    3  4     5
 Words: Katastrofa byla na světě .
 
 # sentence level graph:
-(s11b1 / exist-011
-         :aspect state
+(s11b1 / nastat-001
+         :aspect performance
          :modal-strength full-affirmative
          :ARG1 (s11k1 / katastrofa
                         :refer-number singular)
@@ -548,7 +558,7 @@ s11s1: 3-4
 
 # document level annotation:
 (s11s0 / sentence
-    :temporal ((s11b1 :overlap s10e1)))
+    :temporal ((s11b1 :after s10e1)))  # ukotvuju predikát k předchozému (bez timeexpr.)
 
 
 ################################################################################
@@ -563,66 +573,62 @@ Words: Ministr svým upřímným cynickým prohlášením patrně zahájil zkáz
          :modal-strength full-affirmative
          :ARG0 (s12m1 / ministr
                         :refer-number singular)
-         :instrument (s12p1 / event
-                              :refer-number singular
-                              :ARG1-of (s12p5 / prohlásit-003
-                                                :aspect performance
-                                                :modal-strength full-affirmative
-                                                :ARG0 s12m1)
+         :instrument (s12p1 / prohlásit-003
+                              :aspect performance
+                              :modal-strength full-affirmative
+                              :ARG0 s12m1
+                              :ARG1 (s12e1 / event)
                               :manner (s12u1 / upřímný)
                               :manner (s12c1 / cynický))
         :clausal-marker (s12p2 / patrně)
-        :ARG1 (s12z2 / event
-                       :refer-number singular
-                       :result-of (s12z3 / zkazit-001
-                                           :aspect performance
-                                           :modal-strength full-affirmative
-                                           :ARG0 s12m1
-                                           :ARG1 (s12k1 / vést-kampaň-013
-                                           	:aspect activity
-                                           	:modal-strength full-affirmative
-                                        	:mod (s12p3 / předvolební)
-                                        	:ARG0 (s12c2 / person
-                                                        :refer-number singular
-                                                        :wiki "Q230578"
-                                                        :name (s12c3 / name :op1 "Fernando" :op2 "Henrique" :op3 "Cardoso")
-                                                        :ARG0-of (s12h1 / have-org-role
+        :ARG1 (s12z2 / zkazit-001
+                       :aspect performance
+                       :modal-strength full-affirmative
+                       :ARG0 s12m1
+                       :ARG1 (s12k1 / vést-kampaň-013
+                                      :aspect activity
+                                      :modal-strength full-affirmative
+                                      :mod (s12p3 / předvolební)
+                                      :ARG0 (s12c2 / person
+                                                     :refer-number singular
+                                                     :wiki "Q230578"
+                                                     :name (s12c3 / name :op1 "Fernando" :op2 "Henrique" :op3 "Cardoso")
+                                                     :ARG0-of (s12h1 / have-org-role
                                                                 :aspect state
                                                                 :modal-strength full-affirmative
                                                                 :ARG2 (s12k2 / person
-                                                                    :refer-number singular
-                                                                    :ARG1-of (s12k3 / kandidovat-001
-                                                                              :aspect generic
-                                                                              :modal-strength full-affirmative
-                                                                              :ARG0 (s12s1 / political-organization
-                                                                                          :refer-number singular
-                                                                                          :wiki "Q1322897"
-                                                                                          :name (s12s2 / name :op1 "Sociálně" :op2 "demokratická" :op3 "strana")
-                                                                                          :mod (s12v1 / vládní))
-                                                                                          :place (s12v2 / volit-002
-                                                                                              :aspect activity
-                                                                                              :modal-strength full-affirmative
-                                                                                              :ARG0 (s12p6 / person
-                                                                                              	    :refer-number plural)
-                                                                                               :ARG1 (s12p7 / person
-                                                                                                    :refer-number singular)
-                                                                                               :ARG2 (s12p4 / prezident
-                                                                                                    :refer-number singular)
-                                                                                               :temporal (s12r1 / date-entity
-                                                                                                    :month (s12r2 / říjen)))))))
-                                                        :mod (s12n1 / nadějný
-                                                        	:temporal (s12d2 / doposud))))))
+                                                                      :refer-number singular
+                                                                      :ARG1-of (s12k3 / kandidovat-001
+                                                                                  :aspect generic
+                                                                                  :modal-strength full-affirmative
+                                                                                  :ARG0 (s12s1 / political-organization
+                                                                                             :refer-number singular
+                                                                                             :wiki "Q1322897"
+                                                                                             :name (s12s2 / name :op1 "Sociálně" :op2 "demokratická" :op3 "strana")
+                                                                                             :mod (s12v1 / vládní))
+                                                                                             :place (s12v2 / volit-002
+                                                                                                             :aspect activity
+                                                                                                             :modal-strength full-affirmative
+                                                                                                             :ARG0 (s12p6 / person
+                                                                                              	                            :refer-number plural)
+                                                                                                             :ARG1 (s12p7 / person
+                                                                                                                            :refer-number singular)
+                                                                                                             :ARG2 (s12p4 / prezident
+                                                                                                                            :refer-number singular)
+                                                                                                             :temporal (s12r1 / date-entity
+                                                                                                                                :month (s12r2 / říjen)))))))
+                                      :manner (s12n1 / nadějný
+                                                       :temporal (s12d2 / doposud)))))
 
 # alignment:
 s12z1: 7-7
 s12m1: 1-2
 s12p1: 5-5
-s12p5: 0-0
+s12e1: 0-0
 s12u1: 3-3
 s12c1: 4-4
 s12p2: 6-6
 s12z2: 8-8
-s12z3: 0-0
 s12k1: 12-12
 s12p3: 11-11
 s12c2: 13-15
@@ -644,16 +650,21 @@ s12d2: 9-9
 
 # document level annotation:
 (s12s0 / sentence
-    :temporal ((document-creation-time :after s12r1)
-               (document-creation-time :overlap s12d2)
-               (document-creation-time :overlap s12k1)
-               (s8v3 :overlap s12p5)
-               (s12p5 :overlap s12z1)
-               (s12z1 :overlap s12z3)
-               (s12k1 :contained s12p5)
-               (s1k1 :overlap s12h1)
-               (s1k1 :overlap s12k3)
-               (s12r1 :contained s12v2))
+    :temporal ((root :depends-on s12r1)                  # timeex = budoucí říjen
+               (document-creation-time :contained s12d2) # timeex = dosud (celé období před document-creation-time) ... BYLO overlap, ale to nedávalo smysl se zahájením zkázy po "dosud"
+               (s12d2 :after s12z1)                    # doposud byla úspěšná, PAK zahájením (zkázy)
+               (s12d2 :after s12z2)                    # doposud byla úspěšná, PAK zkáza
+               (s12d2 :after s12p1)                    # doposud byla úspěšná, pak prohlášení
+               (s8v2 :overlap s12z1)     # vyznání se překrývá se zahájením
+               (s12z1 :overlap s12z2)    # zahájení se překrývá se zkázou (fázové)
+               (s12p1 :after s12z2)      # prohlášení způsobilo zkázu
+               (s12d2 :contains s12k1)   # kampaň zahrnuje čas doposud
+               (s12d2 :contains s12h1)   # být kandidátem zahrnuje čas doposud
+               (s12d2 :contains s12k3)   # kandidovat zahrnuje čas doposud
+               (s12k1 :overlap s12h1)    # být kandidátem se překrývá s kampaní
+               (s12k1 :overlap s12k3)    # kandidovat se překrývá s kampaní
+               (s12r1 :contained s12v2)  # volby budou v říjnu
+               (s12v2 :before s12k1))   # kampaň předchází volby
     :coref ((s12m1 :same-entity s9r1)
     	    (s12c2 :same-entity s1e1)
     	    (s12p6 :same-entity s1p1)
@@ -665,7 +676,8 @@ s12d2: 9-9
             (s12p4 :same-entity s2p1)
             (s12k1 :same-event s1k1)
             (s12k2 :same-entity s5k1)
-            (s12s1 :same-entity s5s1)))
+            (s12s1 :same-entity s5s1)
+            (s5a2 :same-event s12e1)))
 
 
 ################################################################################
@@ -713,8 +725,9 @@ s13e2: 0-0
 
 # document level annotation:
 (s13s0 / sentence
-    :temporal ((s12p1 :after s13u1)
-               (s13d1 :overlap s12p1))
+    :temporal ((s12p1 :after s13u1) # uvítání esa následuje po prohlášení (= to je to eso s13e2) ...  ukotvuju predikát k předchozému (bez timeexpr.)
+               (s13u1 :before s13e2 ) #  napřed dostala eso a pak ho uvítala
+               (s13u1 :before s13d1)) # napřed dostala eso a pak ho uvítala
     :coref ((s13e2 :same-event s12p1)
             (s12p3 :same-entity s13p2)))
 
@@ -727,16 +740,17 @@ Words: Podle nových volebních předpisů v  Brazílii se musí vláda v  před
 
 # sentence level graph:
 (s14c1 / chovat-se-001
-         :aspect activity
+         :aspect habitual
          :modal-strength partial-affirmative
          :regard (s14p1 / thing
-         	:ARG1-of (s14p3 / předepsat-001
-         		:aspect performance
-         		:modal-strength full-affirmative
-         		:ARG0 (s14e1 / entity)
-         		:ARG2 (s14e2 / entity))
-                  :refer-number plural
-                  :place (s14b1 / country
+         	              :result-of (s14p3 / předepsat-001
+         		                            :aspect performance
+         		                            :modal-strength full-affirmative
+         		                            :ARG0 (s14e1 / person)
+                                            :ARG1 (s14e4 / event)
+         		                            :ARG2 (s14e2 / person))
+                          :refer-number plural
+                          :place (s14b1 / country
                                          :refer-number singular
                                          :wiki "Q155"
                                          :name (s14b2 / name :op1 "Brazílie"))
@@ -745,7 +759,7 @@ Words: Podle nových volebních předpisů v  Brazílii se musí vláda v  před
          :ARG0 (s14v2 / vláda
                        :refer-number singular)
          :temporal (s14k1 / vést-kampaň-013
-                            :aspect activity
+                            :aspect habitual
                             :modal-strength full-affirmative
                             :ARG0 (s14e3 / entity)
                             :mod (s14p2 / předvolební))
@@ -768,12 +782,13 @@ s14n3: 14-14
 s14p3: 0-0
 s14e1: 0-0
 s14e3: 0-0
+s14e4: 0-0
 
 # document level annotation:
 (s14s0 / sentence
-    :temporal ((document-creation-time :overlap s14k1)
-               (document-creation-time :overlap s14p3)
-               (s14c1 :overlap s14k1))
+    :temporal ((document-creation-time :contains s14c1) # ukotvuju predikát chovat se, není k čemu jinému
+               (document-creation-time :contains s14k1) # ukotvuju predikát vést kampaň, není k čemu jinému
+               (document-creation-time :contains s14p3)) # ukotvuju predikát předepsat, není k čemu jinému
     :coref ((s14b1 :same-entity s5b1)
             (s14v2 :same-entity s12v1)))
 
@@ -816,10 +831,11 @@ Words: Ricupero společně s  Cardosem ,  který zastával funkci brazilského m
                             :year (s15l1 / letos)
                             :month (s15c4 / červenec))
          :ARG1 (s15p1 / thing
-         		:ARG1-of (s15p3 / naplánovat-001
+         		:result-of (s15p3 / naplánovat-001
          			:aspect performance
                         	:modal-strength full-affirmative
-                        	:ARG0 (s15e1 / entity))
+                        	:ARG0 (s15e1 / person)
+                            :ARG1 (s15e2 / concept))
                         :refer-number singular
                         :mod (s15p2 / protiinflační)
                         :mod (s15n1 / nadějný)))
@@ -846,15 +862,16 @@ s15p1: 23-23
 s15p2: 22-22
 s15n1: 21-21
 s15e1: 0-0
+s15e2: 0-0
 s15p3: 0-0
 
 # document level annotation:
 (s15s0 / sentence
-    :temporal ((document-creation-time :before s15d1)
-               (document-creation-time :before s15c2)
-               (s15z1 :after s15d1)
-               (s15c2 :contained s15o1)
-               (s15o1 :overlap s15p3))
+    :temporal ((root :depends-on s15d1)   # duben před document-creation-time
+               (root :depends-on s15c2)   # červenec před document-creation-time
+               (s15c2 :contained s15o1) # odstartoval v červenci
+               (s15d1 :before s15z1)    # zastável funkci před dubnem
+               (s15o1 :after s15p3))    # plán po odstarování
     :coref ((s15r1 :same-entity s12m1)
             (s15c2 :same-entity s12c2)
             (s15b1 :same-entity s14b1)
@@ -940,13 +957,13 @@ s16p5: 27-27
 
 # document level annotation:
 (s16s0 / sentence
-    :temporal ((s15c2 :after s16z1)
-               (s15c2 :after s16p1)
-               (s16p1 :overlap s16s2)
-               (s16z1 :after s16s2)
-               (document-creation-time :overlap s16i1)
-               (document-creation-time :overlap s16m2)
-               (document-creation-time :overlap s16m3))
+    :temporal ((s15c2 :contained s16z1)  # v červenci zavedli
+               (s15c2 :after s16p1)      # po červenci se podařilo
+               (s16p1 :overlap s16s2)    # podařilo se snížit (complement-taking)
+               (s16z1 :after s16s2)      # zavedení vedlo ke snížení
+               (document-creation-time :overlap s16i1)      # ?? k čemu vztáhnout (měna = reál)
+               (s16s2 :after s16m2)      # ?? k čemu vztáhnout (reál má hodnotu) ... po snížení??
+               (s16s2 :after s16m3))     # ?? k čemu vztáhnout (stejnou hodnotu jako dolar)  ... po snížení??
     :coref ((s16i2 :same-entity s15p2)
             (s16e1 :subset-of s15r1)
             (s16e1 :subset-of s15c2)))
@@ -1002,10 +1019,10 @@ s17p2: 11-12
 
 # document level annotation:
 (s17s0 / sentence
-    :temporal ((s15c2 :after s17s1)
-               (s16s2 :after s17s1)
-               (s15c2 :after s17z2)
-               (s16s2 :after s17z2))
+    :temporal ((s15c2 :after s17s1)  # stoupnutí živ. úrovně nastalo po červenci 1994
+               (s16s2 :after s17s1)  # snížení inflace vedlo k stoupnutí živ. úrovně
+               (s15c2 :after s17z2)  # zvýšení popularity nastalo po červenci 1994
+               (s16s2 :after s17z2)) # snížení inflace vedlo k zvýšení popularity
     :coref ((s17c1 :same-entity s15c1)
             (s17c2 :same-entity s15b1)
             (s17b1 :same-entity s12p6)))
@@ -1021,19 +1038,19 @@ Words: V  průzkumech veřejného mínění vedl se 45 procenty podpory národa 
 (s18v1 / vést-002
          :aspect activity
          :modal-strength full-affirmative
-         :ARG2 (s18p1 / event
-                        :refer-number plural
-                        :result-of (s18p9 / prozkoumat-002
-                                            :aspect performance
-                                            :modal-strength full-affirmative
-                                            :ARG0 (s18e4 / entity)
-                                            :ARG1 (s18m1 / thing
-                                                           :refer-number singular
-                                                           :ARG1-of (s18m2 / mínit-004
-                                                                             :aspect activity
-                                                                             :modal-strength full-affirmative
-                                                                             :ARG0 (s18v2 / veřejnost
-                                                                                            :refer-number singular)))))
+         :ARG2 (s18p1 / prozkoumat-002
+                        :aspect performance
+                        :modal-strength full-affirmative
+                        :ARG0 (s18e4 / entity)
+                        :ARG1 (s18m1 / thing
+                                       :refer-number singular
+                                       :result-of (s18m2 / mínit-004
+                                                         :aspect activity
+                                                         :modal-strength full-affirmative
+                                                         :ARG0 (s18v2 / veřejnost
+                                                                         :refer-number singular)
+                                                         :ARG1 (s18e1 / event)))
+                        :quant (s18m3 / more))
         :ARG0 (s18e3 / entity
                        :refer-number singular
                        :refer-person 3rd)
@@ -1081,11 +1098,12 @@ Words: V  průzkumech veřejného mínění vedl se 45 procenty podpory národa 
 # alignment:
 s18v1: 5-5
 s18p1: 1-2
-s18p9: 0-0
 s18e4: 0-0
 s18m1: 4-4
 s18m2: 0-0
 s18v2: 3-3
+s18e1: 0-0
+s18m3: 0-0
 s18e3: 12-12
 s18h1: 0-0
 s18p2: 6-8
@@ -1106,17 +1124,17 @@ s18p8: 0-0
 
 # document level annotation:
 (s18s0 / sentence
-    :temporal ((s15c2 :after s18v1)
-               (s17s1 :after s18v1)
-               (s17z2 :after s18v1)
-               (s18v1 :contained s18p9)
-               (s18m2 :overlap s18p9)
-               (s18p9 :overlap s18h1)
-               (s18p3 :overlap s18p9)
-               (s14k1 :overlap s18i1)
-               (s14k1 :overlap s18h2)
-               (s18p8 :overlap s18p9)
-               (s18p9 :overlap s18h3))
+    :temporal ((s15c2 :after s18v1)  # vedení nastalo po červenci 1994 ... kvůli timeex (ALE vyplývá to z (s17z2 :after s18v1))
+               (s17s1 :after s18v1)  # vedení nastalo po stoupnutí živ. úrovně ... kvůli timeex (ALE vyplývá to z (s17z2 :after s18v1))
+               (s17z2 :after s18v1)  # vedení nastalo po zvýšení popularity 1994
+               (s18v1 :contained s18p1) # průzkumy se děly v době vedení
+               (s18p1 :overlap s18m2)   # mínění se překrývá s průzkumy
+               (s18p1 :overlap s18h1)   # include (procenta) se překrývají s průzkumy
+               (s18p1 :overlap s18p3)   # Cardosova podpora se překrývají s průzkumy
+               (s12k1 :overlap s18i1)   # Cardosa je protivníkem da Silvy v kampani
+               (s12k1 :overlap s18h2)   # da Silva je ze Strany práce v kampani
+               (s18p1 :overlap s18p8)   # da Silva má podporu v průzkumech
+               (s18p1 :overlap s18h3))  # include (procenta) se překrývají s průzkumy
     :coref ((s18e3 :same-entity s17c1)
             (s18n1 :same-entity s17b1)
             (s18s2 :same-entity s13s1)))
@@ -1163,12 +1181,13 @@ s19p1: 14-14
 
 # document level annotation:
 (s19s0 / sentence
-    :temporal ((document-creation-time :after s19r1)
-               (s18p9 :overlap s19z1)
-               (s19r1 :before s19z1)
-               (s18p9 :overlap s19t1)
-               (s19r1 :before s19t1)
-               (s19r1 :contained s19v1))
+    :temporal ((root :depends-on s19r1) # timeex ... 3. říjen = den voleb
+               (s19r1 :before s19z1)    # zdálo se před říjnem (tedy před volbami)
+               (s17z2 :after s19z1)     # zdálo se po zvýšení popularity
+               (s18p1 :overlap s19z1)   # zdálo se v průzkumech
+               (s19r1 :before s19t1)    # těšili se před říjnem (tedy před volbami)
+               (s18p1 :overlap s19t1)   # těšení se překrývá s průzkumy
+               (s19r1 :contained s19v1)) # vítězství bude v říjmu
     :coref ((s19d1 :same-entity s12s1)
             (s12r1 :subset-of s19r1)))
 
@@ -1204,9 +1223,9 @@ s20z3: 3-3,7-8
 
 # document level annotation:
 (s20s0 / sentence
-    :temporal ((document-creation-time :before s20s1)
-               (s20s1 :contained s20k1)
-               (s20s1 :contained s20z3))
+    :temporal ((root :depends-on s20s1)  # timeex
+               (s20s1 :contained s20k1) # konec je v srpnu
+               (s20s1 :overlap s20z3))  # zvyšuje se v srpnu a dál ... !!! fázové sloveso
     :coref ((s20i1 :same-entity s16i2)))
 
 
@@ -1274,12 +1293,12 @@ s21e2: 0-0
 
 # document level annotation:
 (s21s0 / sentence
-    :temporal ((document-creation-time :before s21m1)
-               (s20s1 :overlap s21d1)
-               (s20s1 :after s21o1)
-               (s16z1 :after s21i1)
-               (s21o3 :overlap s21o1))
-    :coref ((s21m1 :same-entity s20s1)
+    :temporal ((document-creation-time :before s21m1)  # timex tento měsíc = srpen 1994 #(s20s1 :overlap s21m1)  # tento měsíc je srpen ... NEANOTOVAT, protože jde o koreferenci
+               (s21m1 :contained s21d1) # dosáhla (o inflaci) za tento měsíc
+               (s21m1 :overlap s21o1)   # ocitnout se tento měsíc
+               (s16z1 :overlap s21i1)   # Cardoso jako duchovní otec (reformy = zavedení realu)
+               (s21o1 :overlap s21o3))  # ocitnout se a ohrožení se překrývá
+    :coref ((s21m1 :same-entity s20s1)  # za měsíc = srpen
             (s21e1 :same-entity s20i1)
             (s21m2 :same-entity s16r1)
             (s21c1 :same-entity s18e3)))
@@ -1306,7 +1325,7 @@ s22b1: 3-6
 
 # document level annotation:
 (s22s0 / sentence
-    :temporal ((s20s1 :after s22b1))
+    :temporal ((s21m1 :after s22b1))  # bil na poplach po srpnu 1994
     :coref ((s22d1 :same-entity s19d1)))
 
 
@@ -1352,8 +1371,8 @@ s23c1: 9-9
 
 # document level annotation:
 (s23s0 / sentence
-    :temporal ((s20s1 :after s23v1)
-               (s20s1 :after s23u1))
+    :temporal ((s21m1 :after s23v1)  # využití bylo po srpnu 1994
+               (s21m1 :after s23u1)) # upravování bylo po srpnu 1994
     :coref ((s23m2 :same-entity s15m1)
             (s23r1 :same-entity s15r1)))
 
@@ -1381,11 +1400,12 @@ Words: Nejenže se dopustil podvodu na lidech ,  svou podporou jednoho z  kandid
                       :clausal-marker (s24n2 / navíc)
                       :ARG0 s24e1
                       :ARG1 (s24p4 / thing
-         			  :ARG1-of (s24p5 / předepsat-001
+         			  :result-of (s24p5 / předepsat-001
          				:aspect performance
          				:modal-strength full-affirmative
-         				:ARG0 (s24e2 / entity)
-         				:ARG2 (s24e3 / entity))
+         				:ARG0 (s24e2 / person)
+                        :ARG1 (s24e4 / event)
+         				:ARG2 (s24e3 / person))
                                      :refer-number plural
                                      :mod (s24v1 / volební)
                                      :mod (s24s1 / striktní))
@@ -1426,18 +1446,16 @@ s24s1: 16-16
 s24p5: 0-0
 s24e2: 0-0
 s24e3: 0-0
+s24e4: 0-0
 
 # document level annotation:
 (s24s0 / sentence
-    :temporal ((s20s1 :after s24p1)
-               (s23u1 :overlap s24p1)
-               (s20s1 :after s24p3)
-               (s23u1 :overlap s24p3)
-               (document-creation-time :overlap s24p4)
-               (s20s1 :after s24p2)
-               (s23u1 :overlap s24p2)
-               (s14k1 :overlap s24k2)
-               (s14k1 :overlap s24k4))
+    :temporal ((s21m1 :after s24p1)     # podvod po srpnu 1994
+               (s21m1 :after s24p3)     # podpora po srpnu 1994
+               (s21m1 :after s24p2)     # porušil po srpnu 1994
+               (document-creation-time :before s24p5)  # ??? předpisy byly vydány dříve, než o čem se tu píše
+               (s14k1 :overlap s24k2)   # s24k2=kandidovat (jeden kandidát) se překrývá s s14k1 = obecně vést-kampaň (v zákonech; ne tato konkrétní)
+               (s14k1 :overlap s24k4))  # s24k4=kandidovat (ze všech kandidátů) se překrývá s s14k1 = obecně vést-kampaň (v zákonech; ne tato konkrétní)
     :coref ((s24c1 :same-entity s18n1)
             (s24e1 :same-entity s23r1)
             (s24k1 :same-entity s21c1)
@@ -1478,10 +1496,9 @@ s25p2: 8-9
 
 # document level annotation:
 (s25s0 / sentence
-    :temporal ((s20s1 :after s25p1)
-               (s23u1 :overlap s25p1)
-               (s25p1 :after s25d1)
-               (s25p2 :overlap s23u1))
+    :temporal ((s21m1 :after s25p1)  # počítal po srpnu 1994
+               (s21m1 :after s25d1)  # nedozví se po srpnu 1994
+               (s25p2 :overlap s23u1)) # podvod se překrývá s úpravami čísel
     :coref ((s25e1 :same-entity s24e1)
             (s25v1 :same-entity s24c1)
             (s25p2 :same-event s24p1)))
@@ -1537,8 +1554,8 @@ s26o2: 13-13
 
 # document level annotation:
 (s26s0 / sentence
-    :temporal ((s20s1 :after s26p1)
-               (s26p1 :overlap s26m1))
+    :temporal ((s21m1 :after s26p1)  # počítal po srpnu 1994
+               (s26p1 :overlap s26m1)) # ?? mít přístup se překrývý s počítáním ... k čemu jinému ??
     :coref ((s26p1 :same-event s25p1)
             (s26d1 :same-event s26d1)
             (s26e3 :same-entity s25e1)
@@ -1576,9 +1593,8 @@ s27p2: 0-0
 
 # document level annotation:
 (s27s0 / sentence
-    :temporal ((s20s1 :after s27p1)
-               (s6d2 :overlap s27p1)
-               (s27z1 :after s27p1))
+    :temporal ((s21m1 :after s27p1)    # nepomyslel po srpnu 1994
+               (s6v2 :contained s27z1)) # zapomenutí mikrofonu bylo o víkendu (= debata s přítelem)
     :coref ((s27m1 :same-entity s8m1)
             (s27e1 :same-entity s26e3)
             (s27p2 :same-entity s7s1)))
@@ -1657,13 +1673,14 @@ s28o1: 20-20
 
 # document level annotation:
 (s28s0 / sentence
-    :temporal ((document-creation-time :before s28o1)
-               (document-creation-time :overlap s28h1)
-               (document-creation-time :overlap s28h2)
-               (s9p1 :after s28d1)
-               (s28d1 :overlap s28z1)
-               (s28o1 :contained s28p2)
-               (s28z1 :overlap s28p2))
+    :temporal ((document-creation-time :before s28o1) # okamžitě
+               (s9p1 :after s28o1)  # okamžitě bylo po podání demise = s9p1
+               (s28o1 :contained s28d1) # dokázání (zachránit) bylo okamžitě
+               (s28d1 :overlap s28z1) # zachránění se překrývá s dokázáním (complement taking)
+               (s28z1 :overlap s28p2) # přijetí demise se překrývá se zachráněním
+               (s9p1 :after s28p2)  # po podání demise ji přijal  ... ?? anotovat
+               (document-creation-time :contains s28h1)  # Franco je prezident
+               (document-creation-time :contains s28h2)) # Franco je člen SD
     :coref ((s28b1 :same-entity s17c2)
             (s28d2 :same-entity s22d1)
             (s28p1 :same-entity s12p4)
@@ -1685,10 +1702,11 @@ Words: Prezident pak v  prohlášení občanům vysvětloval ,  že s  Ricuperov
          :temporal (s29p2 / pak)
          :medium (s29p3 / thing
                           :refer-number singular
-                          :ARG1-of (s29p4 / prohlásit-003
+                          :result-of (s29p4 / prohlásit-003
                                               :aspect performance
                                               :modal-strength full-affirmative
                                               :ARG0 s29p1
+                                              :ARG1 (s29e1 / event)
                                               :recipient (s29o1 / občan
                                                                   :refer-number plural)))
          :ARG2 s29o1
@@ -1716,6 +1734,7 @@ s29p1: 1-1
 s29p2: 2-2
 s29p3: 3-4
 s29p4: 0-0
+s29e1: 0-0
 s29o1: 5-5
 s29m1: 8-8,12-12,17-18
 s29a1: 14-14
@@ -1728,12 +1747,14 @@ s29r2: 0-0
 
 # document level annotation:
 (s29s0 / sentence
-    :temporal ((document-creation-time :before s29p2)
-               (s29p2 :overlap s29v1)
-               (s28p2 :after s29v1)
-               (s29p4 :overlap s29v1)
-               (document-creation-time :overlap s29m1)
-               (s20s1 :after s29a2))
+    :temporal ((document-creation-time :before s29p2)  # pak (= období, které začalo okamžikem = s28o1, kdy přijal demisi = s9p1
+               (s28o1 :after s29p2)  # okamžitě po víkendu s debatou
+               (s28p2 :after s29p2)  # pak bylo po přijetí demise
+               (s29p2 :contained s29v1) # vysvětlování v době "pak"
+               (s29p2 :contained s29p4)   # prohlášení  v době "pak"
+               (s29p4 :overlap s29v1) # ?? prohlášení se překrývá s vysvětlováním
+               (s29p2 :overlap s29m1) # ?? mít společné se překrývá s pak ... nebo k document-creation-time ??
+               (s20s1 :after s29a2))  # aktivita po srpnu
     :coref ((s29p1 :same-entity s28f1)
             (s29o1 :same-entity s25v1)
             (s29v2 :same-entity s14v2)
@@ -1757,7 +1778,7 @@ Words: Opoziční kandidát da Silva -  přezdívaný syn lidu -  zatím svého 
                         :wiki "Q37181"
                         :name (s30d3 / name :op1 "da" :op2 "Silva")
                         :ARG1-of (s30k1 / kandidovat-001
-                                          :aspect performance
+                                          :aspect generic
                                           :modal-strength full-affirmative
                                           :ARG0 (s30o1 / opozice
                                                      :refer-number singular))
@@ -1801,16 +1822,16 @@ s30c1: 12-12
 
 # document level annotation:
 (s30s0 / sentence
-    :temporal ((document-creation-time :before s30z1)
-               (s30z1 :overlap s29v1)
-               (s30z1 :overlap s30d1)
-               (s29v1 :overlap s30d1)
-               (s30d1 :overlap s30v1)
-               (s12k1 :contained s30k1)
-               (document-creation-time :overlap s30p1)
-               (s30h1 :overlap s30p1))
+    :temporal ((document-creation-time :before s30z1) # zatím ... období mezi "debatou" a document-creation-time???
+               (s21m1 :after s30z1)     # zatím = od srpna doteď
+               (s30z1 :contained s30d1) # dokázal v období "zatím"
+               (s30d1 :overlap s30v1)   # dokázal využít (complement-taking)
+               (s12k1 :overlap s30k1)   # kandidovat se překrývá s kampaní (jako ve větě 12)  (bylo contained)
+               (document-creation-time :contains s30p1) # přezdívaný
+               (s30h1 :overlap s30p1))  # syn lidu
     :coref ((s30d2 :same-entity s18d1)
-            (s30o1 :same-entity s18s2)))
+            (s30o1 :same-entity s18s2)
+            (s30k1 :same-event s12k3)))
 
 
 ################################################################################
@@ -1844,13 +1865,13 @@ Words: Hlasitě žádá ,  aby volební komise Cardosovu kandidaturu pro podvody
                         :ARG1 (s31t1 / thing
                                        :refer-number singular
                                        :result-of (s31k2 / kandidovat-001
-                                                           :aspect performance
+                                                           :aspect generic
                                                            :modal-strength full-affirmative
                                                            :ARG1 (s31c1 / person
                                                                           :refer-number singular
                                                                           :wiki "Q230578"
                                                                           :name (s31c2 / name :op1 "Cardoso"))
-                                                           :ARG0 (s31e2 / thing)))
+                                                           :ARG0 (s31e2 / entity)))
                         :cause (s31p1 / podvést-001
                                         :aspect performance
                                         :modal-strength full-affirmative
@@ -1879,11 +1900,11 @@ s31p5: 0-0
 
 # document level annotation:
 (s31s0 / sentence
-    :temporal ((s30d1 :overlap s31z1)
-               (s31z1 :after s31z2)
-               (s31p1 :after s31z2)
-               (s12k1 :contained s31k2)
-               (s12r1 :contained s31v1))
+    :temporal ((s21m1 :after s31z1)     # žádá po srpnu
+               (s19r1 :contained s31v1) # volit se bude v říjnu
+               (s31z1 :after s31z2)     # zrušení po žádosti
+               (s21m1 :after s31p1)     # podvod se stal po srpnu (v souladu s v 24)??
+               (s12k1 :contained s31k2)) # kandiduje v kampani
     :coref ((s31e1 :same-entity s30d2)
             (s31c1 :same-entity s24k1)
             (s31e2 :same-entity s29d1)
@@ -1917,15 +1938,13 @@ Words: Ačkoliv se mu tento požadavek téměř jistě nepodaří prosadit ,  na
                               :ARG1 (s32p2 / prosadit-002
                                              :aspect performance
                                              :modal-predicate s32p1
-                                             :ARG1 (s32p3 / event
-                                             		:result-of (s32p4 / požadovat-001
+                                             :ARG1 (s32p3 / požadovat-001
                                              			:aspect activity
                                              			:modal-strength full-affirmative
                                              			:ARG0 s32e1
-                                                        :ARG1 (s32e2 / event) )
-                                                	:refer-number singular
-                                                	:mod (s32t2 / tento))
-                             		     :ARG0 s32e1))
+                                                        :ARG1 (s32e2 / event)
+                                                	 	:manner (s32t2 / tento))
+                             		         :ARG0 s32e1))
          :ARG1 (s32s1 / semínko
                         :refer-number singular
                         :mod (s32n1 / nedůvěra
@@ -1949,18 +1968,18 @@ s32n1: 13-13
 s32n2: 11-11
 s32j2: 14-14
 s32v1: 15-15
-s32p4: 0-0
 s32e2: 0-0
 
 # document level annotation:
 (s32s0 / sentence
-    :temporal ((s31z1 :after s32z1)
-               (s31z1 :after s32p1)
-               (s32p1 :overlap s32p2)
-               (s32p2 :overlap s32p4))
+    :temporal ((s31z1 :overlap s32z1)  # žádat (zrušení voleb) je tím zaléváním
+               (document-creation-time :before s32z1) # zalil
+               (s31z1 :after s32p1)  # žádat (zrušení voleb), následuje podařit se
+               (s32p1 :overlap s32p2) #"podaří prosadit" = complement taking verb, overlap
+               (s32p2 :overlap s32p3)) # prosadit požadavek obdoba complement-taking
     :coref ((s32e1 :same-entity s31e1)
             (s32e2 :same-event s31z2)
-            (s32p4 :same-event s31z1)))
+            (s32p3 :same-event s31z1)))
 
 
 ################################################################################
@@ -1995,7 +2014,9 @@ s33m1: 10-10
 # document level annotation:
 (s33s0 / sentence
     :temporal ((s31p1 :after s33s1)
+               (document-creation-time :contains s33s1) # stačí před i po vydání článku
                (s31p1 :after s33b1)
+               (document-creation-time :contains s33b1) # je v ofenzivě před i po vydání článku
                (s33s1 :overlap s33b1))
     :coref ((s33s2 :same-entity s30o1)))
 
@@ -2077,12 +2098,12 @@ s34d1: 21-21
 
 # document level annotation:
 (s34s0 / sentence
-    :temporal ((present-reference :contained s34z1)
-               (s34z1 :overlap s34v1)
-               (s34z1 :overlap s34k3)
-               (s34z2 :overlap s34z1)
-               (s34z1 :overlap s34h3)
-               (s34z3 :overlap s34z1))
+    :temporal ((document-creation-time :contains s34z1)  # zvítězit je obecně platné (nejen v těchto volbách) ... HH: after
+               (s34z1 :before s34v1)  # volby před zvítězením ... nebo ve volbách (overlap)??
+               (s34v1 :before s34k3)  # kandidovat před volbami
+               (s34z1 :before s34z2)  # získá hlasy, pak zvítězí
+               (s34z2 :overlap s34h3) # hlasů být více = ve stejnou dobu jako když jsou získány
+               (s34z2 :overlap s34z3)) # obojí získat (kandidát a protivníci) ve stejnou dobu
     :coref ((s34b1 :same-entity s28b1)
     	    (s34v1 :same-event s31v1)
             (s34p6 :same-entity s31p3)
@@ -2104,19 +2125,19 @@ Words: Pro Cardosu by podle průzkumů veřejného mínění minulý týden hlas
                         :refer-number singular
                         :wiki "Q230578"
                         :name (s35c2 / name :op1 "Cardoso"))
-         :regard (s35p1 / event
-                          :refer-number plural
-                          :result-of (s35p3 / prozkoumat-002
-                                              :aspect performance
-                                              :modal-strength full-affirmative
-                                              :ARG0 (s35e1 / entity)
-                                              :ARG1 (s35m3 / thing
-                                                             :refer-number singular
-                                                             :ARG1-of (s35m1 / mínit-004
-                                                             :aspect activity
-                                                             :modal-strength full-affirmative
-                                                             :ARG0 (s35v1 / veřejnost
-                                                                            :refer-number singular)))))
+         :regard (s35p1 / prozkoumat-002
+                          :aspect performance
+                          :modal-strength full-affirmative
+                          :ARG0 (s35e1 / entity)
+                          :ARG1 (s35m3 / thing
+                                         :refer-number singular
+                                         :result-of (s35m1 / mínit-004
+                                                           :aspect activity
+                                                           :modal-strength full-affirmative
+                                                           :ARG0 (s35v1 / veřejnost
+                                                                          :refer-number singular)
+                                                           :ARG1 (s35e3 / event)))
+                          :quant (s35m4 / more))
          :temporal (s35t1 /  týden
                              :refer-number singular
                              :mod (s35m2 / minulý))
@@ -2137,11 +2158,12 @@ s35h1: 3-3,10-10
 s35c1: 1-2
 s35c2: 0-0
 s35p1: 4-5
-s35p3: 0-0
 s35m1: 0-0
 s35m3: 7-7
+s35m4: 0-0
 s35e1: 0-0
 s35v1: 6-6
+s35e3: 0-0
 s35t1: 9-9
 s35m2: 8-8
 s35p2: 11-12
@@ -2151,14 +2173,14 @@ s35i1: 0-0
 
 # document level annotation:
 (s35s0 / sentence
-    :temporal ((document-creation-time :before s35t1)
-               (s35t1 :contained s35h1)
-               (s35t1 :contained s35p3)
-               (s35t1 :contained s35m1)
-               (s12k1 :overlap s35v3)
-               (s35t1 :contained s35i1))
+    :temporal ((document-creation-time :before s35t1)      # minulý týden před document-creation-time
+               (s35t1 :contained s35h1) # hlasovat - kondicionál má jakou časovou platnost?
+               (s35t1 :contained s35p1) # průzkum
+               (s35t1 :contained s35m1) # mínění
+               (s35t1 :contains s35v3)   # voliči = generic meaning -> časově dlouhodobé, tj. před i po průzkumu
+               (s35t1 :contained s35i1)) # include abstract predicate
     :coref ((s35c1 :same-entity s31c1)
-            (s35p3 :same-event s18p9)
+            (s35p1 :same-event s18p1)
             (s35m1 :same-event s18m1)
             (s35v1 :same-entity s18v2)))
 
@@ -2220,10 +2242,12 @@ s36p2: 5-7
 
 # document level annotation:
 (s36s0 / sentence
-    :temporal ((s35h1 :after s36z1)
-               (s35h1 :after s36d0)
-               (s35h1 :after s36d1)
-               (s36h3 :overlap s36z1))
+    :temporal ((s35t1 :contained s36z1) # ML ... pokračování předchozí věty;  HH ... vztahuje do budoucnosti (document-creation-time :after s36z1)
+               (s35h1 :after s36z1)    # znamenat jako důsledek   s35h1 / hlasovat-003, HH nemá
+               (s35h1 :overlap s36d0)  # dostat-001 (Cardosa) v hlasování; HH vztahuje k s36z1 #znamenal
+               (s35h1 :overlap s36d1)  # s36d1 / dostat-001 (ostatní kandidáti) v hlasování; HH vztahuje k s36z1 #znamenal
+               (s35h1 :overlap s36h3)  # mít procenta v hlasování
+               (s36d1 :overlap s36d0))  # obě strany dostaly hlasy ve stejnou chvíli
     :coref ((s36p3 :same-entity s35c1)))
 
 
@@ -2242,27 +2266,25 @@ Words: Da Silva nepotřebuje zásadní zvrat .
                         :refer-number singular
                         :wiki "Q37181"
                         :name (s37n1 / name :op1 "da" :op2 "Silva"))
-         :ARG1 (s37z1 / event
-                        :refer-number singular
-                        :manner (s37z2 / zásadní)
-                        :ARG1-of (s37z3 / zvrátit-se-001
-                                         :aspect performance
-                                         :modal-strength full-affirmative
-                                         :ARG0 (s37e1 / entity))))
+         :ARG1 (s37z1 / zvrátit-se-001
+                        :aspect performance
+                        :modal-strength neutral-affirmative
+                        :ARG1 (s37e1 / entity)
+                        :manner (s37z2 / zásadní)))
 
 # alignment:
 s37p1: 3-3
 s37d1: 1-2
 s37n1: 0-0
 s37z1: 5-5
-s37z3: 0-0
 s37z2: 4-4
 s37e1: 0-0
 
 # document level annotation:
 (s37s0 / sentence
-    :temporal ((present-reference :contained s37p1)
-               (s37p1 :overlap s37z3))
+    :temporal ((document-creation-time :contained s37p1) # nepotřebuje (nepotřeboval ani před publikací, nebude potřebovat ani po ní)
+               (s37p1 :after s37z1)   # nepotřebuje před zvrátit se
+               (document-creation-time :after s37z1))    # zvrat by přišel v budoucnosti (po publikaci)
     :coref ((s37d1 :same-entity s32e1)))
 
 
@@ -2381,22 +2403,26 @@ s38u1: 36-36
 
 # document level annotation:
 (s38s0 / sentence
-    :temporal ((document-creation-time :contained s38c1)
-               (s38c1 :overlap s38m1)
-               (s12k1 :overlap s38v4)
-               (s38v4 :overlap s38i1)
-               (s38c1 :after s38p3)
-               (s38p3 :overlap s38p5)
-               (s38p3 :after s38v2)
-               (s38v2 :after s38v3)
-               (s38v3 :before s38p6)
-               (s38p6 :overlap s38h1))
+    :temporal ((document-creation-time :contained s38c1)  # tato chvíle = document-creation-time
+               (s38c1 :overlap s38m1)  # podporuje v této chvíli
+               (s38c1 :overlap s38p5)  # přízeň v této chvíli
+               (s38c1 :contains s38v4) # voliči = generic -> dlouhodobé
+               (s38c1 :overlap s38i1)  # include abstract predicate
+               (s38c1 :after s38v2)    # vynutí si (až po této chvíli)
+               (s38c1 :after s38p3)    # připraví (až po této chvíli)
+               (s38p3 :after s38v2)    # pokud připraví (připravit-001), tak si poté vynutí
+               (s38c1 :after s38v3)    # druhé kolo voleb (až po této chvíli)
+               (s34v1 :after s38v3)    # druhé kolo voleb po prvním kole voleb
+               (s38v2 :after s38v3)    # druhé kolo voleb se odehraje poté co si ho vynutí
+               (s38c1 :after s38p6)    # postoupí (až po této chvíli)
+               (s38p6 :after s38v3)    # do druhého kola voleb postoupí předtím, než se budou konat
+               (s38c1 :after s38h1)    # abstract predicate have-degree
+               (s38p6 :overlap s38h1)) # abstract predicate have-degree - budou nejúspěšnější v momentě, kdy postoupí
     :coref ((s38m1 :same-event s38p5)
             (s38v1 :same-entity s35v2)
             (s38e1 :same-entity s37d1)
             (s38c2 :same-entity s35c1)
-            (s38p4 :same-entity s36p2)
-            (s38v3 :same-event s34v1)
+            (s38p4 :same-entity s36p2) # (s38v3 :same-event s34v1)  HH: to asi není pravda, jedná se o dvě různá kola voleb
             (s38p7 :same-entity s34p6)
             (s38p8 :same-entity s34p7)
             (s38p9 :same-entity s34p1)
@@ -2438,9 +2464,10 @@ s39l2: 0-0
 
 # document level annotation:
 (s39s0 / sentence
-    :temporal ((document-creation-time :after s39l1)
+    :temporal ((root :depends-on s39l1) # absolutní čas. údaj
                (s39l1 :contained s39u1)
-               (s14k1 :overlap s39k2))
+               (s39l1 :before s39k2)  # kandidoval před i během utkání 15. listopadu ... ML: spíš koandidoval PŘED utkáním
+    		   (s39u1 :before s39k2)) # kandidoval před i během utkání 15. listopadu ... ML: spíš koandidoval PŘED utkáním
     :coref ((s39k1 :same-entity s38c2)
             (s39v1 :same-entity s29v2)
             (s39e1 :same-entity s38e1)))
@@ -2529,13 +2556,17 @@ s40s2: 23-23
 
 # document level annotation:
 (s40s0 / sentence
-    :temporal ((s19r1 :after s40v1)
-               (s40v1 :after s40z1)
-               (s40z1 :after s40u1)
-               (s40o1 :overlap s40v1)
-               (s40o1 :after s40z1)
-               (s40o1 :after s40p1)
-               (s14k1 :overlap s40k3))
+    :temporal ((document-creation-time :after s40r1)      # dalších šest let; nebudu k tomu vztahovat všechno z věty, nemá to k tomu přímý vztah, resp. vše by bylo before.
+               (s39l1 :contained s40v1) # volby = ty 15. listopadu (2. kolo)
+               (s12r2 :contained s40p1) # 1. kolo voleb v říjnu
+               (s40v1 :contained s40z1) # zvítězit ve volbách (2. kole)
+               (s40v1 :before s40p1)    # poraženi už v prvním kole voleb, tj. před druhým
+               (s40z1 :after s40u1)     # usednout po zvítězení (HH: po volbách)
+               (s40r1 :before s40u1)    # usednout na dalších šest let
+               (document-creation-time :after s40o1)       # o hlasy by byl obohacen až ve volbách v budoucnosti
+               (s40o1 :contained s40v1) # obohacen je ve volbách (2. kole)
+               (s40p1 :after s40o1)   # obohacen o jejich hlasy je poté, co je porazil
+               (s40p1 :before s40k3)) # kandidáti jsou to jen do té chvíle, než jsou poraženi - kandidovat před porazit
     :coref ((s40v1 :same-event s38v3)
             (s40p4 :same-entity s38p7)
             (s40p5 :same-entity s38p8)
@@ -2569,9 +2600,11 @@ Words: Odvolaný Ricupero se svým výrokem nezavděčil .
                                                          :refer-person 3rd)
                                           :ARG2 (s41e3 / thing
                                                          :refer-number singular)))
-         :instrument (s41v1 / výrok
-                              :refer-number singular
-                              :actor s41r1)
+         :instrument (s41v1 / vyřknout-001
+                              :aspect performance
+                              :modal-strength full-affirmative
+                              :ARG1 s41r1
+                              :ARG2 (s41t1 / thing))
          :ARG1 (s41e1 / entity))
 
 # alignment:
@@ -2581,14 +2614,16 @@ s41r2: 0-0
 s41o1: 1-1
 s41v1: 5-5
 s41e1: 0-0
+s41t1: 0-0
 s41e2: 0-0
 s41e3: 0-0
 
 # document level annotation:
 (s41s0 / sentence
-    :temporal ((document-creation-time :before s41z1)
-               (s24p1 :overlap s41o1)
-               (s41o1 :after s41z1))
+    :temporal ((s6v2 :contained s41z1) # nezavděčil se při víkendové debatě
+               (s6v2 :contained s41v1) # výrok byl o víkendové debatě
+               (s41v1 :after s41z1)    # výrok způsobil, že se nezvaděčil)
+               (s41z1 :after s41o1))   # odvolaný poté, co se nezavděčil
     :coref ((s41e2 :same-entity s29p1)
             (s41e3 :same-entity s23m2)
             (s41r1 :same-entity s31p2)))
@@ -2622,10 +2657,11 @@ Words: Udělal nejen těžkou hlavu své straně ,  navíc ohrozil i  ekonomick�
                        :modal-strength full-affirmative
                        :ARG0 s42e1
                        :ARG1 (s42p1 / thing
-         		             :ARG1-of (s42n4 / naplánovat-001
+         		             :result-of (s42n4 / naplánovat-001
          			                        :aspect performance
                         	                :modal-strength full-affirmative
-                        	                :ARG0 (s42e3 / entity))
+                        	                :ARG0 (s42e3 / person)
+                                            :ARG1 (s42e5 / concept))
                             :refer-number singular
                             :mod (s42e2 / ekonomický)
                             :ARG0-of (s42s2 / slibovat-001
@@ -2683,16 +2719,20 @@ s42b2: 29-30
 s42n4: 0-0
 s42e3: 0-0
 s42e4: 0-0
+s42e5: 0-0
 
 # document level annotation:
 (s42s0 / sentence
-    :temporal ((root :depends-on s42r1)
-               (s31p1 :after s42u1)
-               (s31p1 :after s42o1)
-               (document-creation-time :before s42n4)
-               (s42r1 :after s42s2)
-               (s42r1 :after s42z1)
-               (s42n4 :after s42k1))
+    :temporal ((root :depends-on s42r1) # rok 1986; nebudu vztahovat ke všemu, jen k tomu, čeho se to přímo týká
+               (document-creation-time :before s42u1)
+               (document-creation-time :before s42o1)
+               (s41z1 :after s42u1)     # udělal tím, že se nezavděčil
+               (s41z1 :after s42o1)     # ohrozil tím, že se nezavděčil
+               (s42o1 :before s42n4)    # plán existoval už předtím než byl ohrožen
+               (s15c2 :contained s42n4) # plán je z letošního července
+               (s42o1 :before s42s2)    # plán sliboval, a vzhledem k použití minulého času již neslibuje
+               (s42r1 :contained s42z1) # v roce 1986 začala inflace
+               (s42s2 :after s42k1))    # krok byl nejprve slibován, pak by byl učiněn
     :coref ((s42s1 :same-entity s31e2)
             (s42e1 :same-entity s41r1)
             (s42b1 :same-entity s34p6)))
@@ -2747,10 +2787,12 @@ s43p3: 12-12
 
 # document level annotation:
 (s43s0 / sentence
-    :temporal ((document-creation-time :overlap s43p1)
-               (s43p1 :before s43n1)
-               (s43p1 :after s43n2)
-               (s43n1 :after s43v1))
+    :temporal ((document-creation-time :contains s43p1)  # přinášení (nahlodání víry) platí v době document-creation-time  ... HH: document-creation-time :contained s43p1
+               (s43p1 :after s43n2)    # přináší nahlodání (ta následuje) ...  HH: s43p1 :overlap s43n2
+               (s43n2 :before s43v1)   # víra před tím, než byla nahlodána
+               (s43p1 :before s43v1)   # víra před tím, než bylo přineseno nahlodání
+               (s43n1 :before s43v1)   # víra před nedůvěrou ... HH
+               (s43p1 :overlap s43n1)) # nedůvěru platí v době přenášení ... HH s43n1 :overlap s43p1
     :coref ((s43m1 :same-entity s42e1)))
 
 

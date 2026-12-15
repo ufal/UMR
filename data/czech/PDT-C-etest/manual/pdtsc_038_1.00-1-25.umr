@@ -57,12 +57,12 @@ Words: V  Linci jsme se obrátili na Červený kříž ,  kde jsem dostal masti 
 
 # sentence level graph:
 (s2s / say-91
-       :aspect activity
-       :modal-strength full-affirmative
-:ARG0 (s2p0 / person
+    :aspect activity
+    :modal-strength full-affirmative
+    :ARG0 (s2p0 / person
               :refer-number singular
               :refer-person 1st)
-:ARG1 (s2o1 / obrátit-se-003
+    :ARG1 (s2o1 / obrátit-se-003
               :aspect performance
               :modal-strength full-affirmative
               :quote s2s
@@ -80,7 +80,6 @@ Words: V  Linci jsme se obrátili na Červený kříž ,  kde jsem dostal masti 
                             :place-of (s2d1 / dostat-001
                                               :aspect performance
                                               :modal-strength full-affirmative
-                                              :quote s2s
                                               :ARG0 s2p0
                                               :ARG1 (s2a1 / and
                                                             :op1 (s2a2 / and
@@ -91,7 +90,10 @@ Words: V  Linci jsme se obrátili na Červený kříž ,  kde jsem dostal masti 
                                                                          :purpose (s2n1 / noha
                                                                                           :refer-number singular
                                                                                           :part s2p0
-                                                                                          :mod (s2b1 / bolavý)))
+                                                                                          :ARG2-of (s2b1 / bolet-001
+                                                                                                           :aspect state
+                                                                                                           :modal-strength full-affirmative
+                                                                                                           :ARG1 s2p0)))
                                                             :op2 (s2a3 / and
                                                                         :op1 (s2k2 / kapka
                                                                                      :refer-number plural)
@@ -158,7 +160,6 @@ Words: Současně nám bylo doporučeno ,  abychom se vrátili do Mauthausenu , 
               :ARG1 (s3v1 / vrátit-se-004
                             :aspect performance
                             :modal-strength partial-affirmative
-                            :quote s3s
                             :ARG0 s3p1
                             :place (s3m1 / place
                                            :refer-number singular
@@ -167,7 +168,6 @@ Words: Současně nám bylo doporučeno ,  abychom se vrátili do Mauthausenu , 
                                                          :place-of (s3o1 / organizovat-001
                                                                            :aspect activity
                                                                            :modal-strength partial-affirmative
-                                                                           :quote s3s
                                                                            :ARG0 (s3e2 / person
                                                                                          :refer-number plural)
                                                                            :ARG1 (s3n1 / navracet-se-002
@@ -176,7 +176,7 @@ Words: Současně nám bylo doporučeno ,  abychom se vrátili do Mauthausenu , 
                                                                                          :ARG0 (s3v2 / person
                                                                                                        :refer-number plural
                                                                                                        :ARG1-of (s3v3 / věznit-001
-                                                                                                                        :aspect activity
+                                                                                                                        :aspect generic
                                                                                                                         :modal-strength full-affirmative
                                                                                                                         :ARG0 (s3p5 / person
                                                                                                                                      :refer-number plural))
@@ -249,14 +249,18 @@ Words: Upozornili nás ,  že možnosti dopravy ještě v  částečně bojujíc
               :ARG2 (s4p1 / person
                             :refer-number plural
                             :refer-person 1st)
-              :ARG1 (s4b1 / copula-91
+              :ARG1 (s4b1 / have-mod-91
                             :aspect state
-                            :modal-strength full-affirmative
-                            :quote s4u1
+                            :modal-strength full-negative
                             :polarity -
                             :ARG1 (s4m1 / možnost
                                           :refer-number plural
-                                          :mod (s4d1 / doprava))
+                                          :mod (s4d1 / dopravit-002
+                                                       :aspect performance
+                                                       :modal-strength neutral-affirmative
+                                                       :ARG0 (s4p4 / entity)
+                                                       :ARG1 (s4p5 / entity)
+                                                       :ARG3 (s4p6 / place)))
                             :temporal (s4j1 / ještě)
                             :place (s4r1 / republika
                                            :refer-number singular
@@ -279,6 +283,9 @@ s4p1: 2-2
 s4b1: 4-4,12-12
 s4m1: 5-5
 s4d1: 6-6
+s4p4: 0-0
+s4p5: 0-0
+s4p6: 0-0
 s4j1: 7-7
 s4r1: 8-8,11-11
 s4b2: 10-10
@@ -323,7 +330,6 @@ Words: Češi ,  kteří tam byli totálně nasazeni čekali na parník nebo na 
                             :ARG1-of (s5n1 / nasadit-003
                                              :aspect activity
                                              :modal-strength full-affirmative
-                                             :quote s5s
                                              :place (s5t1 / tam)
                                              :manner (s5t2 / totálně)
                                              :ARG0 (s5e1 / entity)))
@@ -335,7 +341,6 @@ Words: Češi ,  kteří tam byli totálně nasazeni čekali na parník nebo na 
                                          :instrument-of (s5d1 / dopravit-002
                                                                 :aspect performance
                                                                 :modal-strength neutral-affirmative
-                                                                :quote s5s
                                                                 :ARG0 s5c2
                                                                 :ARG1 s5c2
                                                                 :ARG2 s5t1
@@ -462,9 +467,13 @@ Words: Tři chlapci ,  vězni ,  jsme se domluvili a  myslím ,  že někerý z 
                                          :ARG1-of (s7i1 / identity-91
                                                           :aspect state
                                                           :modal-strength full-affirmative
-                                                          :quote s7s
-                                                          :ARG2 (s7v1 / vězeň
-                                                                        :refer-number plural)))
+                                                          :ARG2 (s7v1 / person
+                                                                        :refer-number plural
+                                                                        :ARG1-of (s7v3 / věznit-001
+                                                                                    :aspect activity
+                                                                                    :modal-strength full-affirmative
+                                                                                    :ARG0 (s7p4 / person
+                                                                                                :refer-number plural)))))
                            :ARG1 s7c1
                            :manner (s7v2 / vzájemně))
               :op2 (s7m1 / myslit-003
@@ -487,7 +496,6 @@ Words: Tři chlapci ,  vězni ,  jsme se domluvili a  myslím ,  že někerý z 
                                                        :place-of (s7p3 / prohlédnout-001
                                                                          :aspect performance
                                                                          :modal-strength full-affirmative
-                                                                         :quote s7s
                                                                          :ARG0 (s7l1 / lékař)
                                                                          :ARG1 s7c1))))))
 
@@ -500,6 +508,8 @@ s7i1: 3-3
 s7c1: 1-2, 17-17
 s7t1: 0-0
 s7v1: 4-4
+s7v3: 0-0
+s7p4: 0-0
 s7v2: 0-0
 s7m1: 10-10
 s7m3: 0-0
@@ -547,15 +557,17 @@ Words: Dostali jsme pořadí ,  rozvrh ,  kdy odjedeme ,  a  za dva dny jsme vyj
                                         :ARG1-of (s8i1 / identity-91
                                                          :aspect state
                                                          :modal-strength full-affirmative
-                                                         :quote s8s
-                                                         :ARG2 (s8r1 / rozvrh
-                                                                       :refer-number singular))
-                                        :mod (s8o1 / odjet-001
-                                                     :aspect performance
-                                                     :modal-strength partial-affirmative
-                                                     :quote s8s
-                                                     :ARG0 s8e1
-                                                     :ARG1 (s8c1 / place))))
+                                                         :ARG2 (s8r1 / thing
+                                                                       :refer-number singular
+                                                                       :result-of (s8r2 / rozvrhnout-001
+                                                                                        :aspect performance
+                                                                                        :modal-strength full-affirmative
+                                                                                        :ARG0 (s8p2 / person)
+                                                                                        :ARG1 (s8o1 / odjet-001
+                                                                                                      :aspect performance
+                                                                                                      :modal-strength partial-affirmative
+                                                                                                      :ARG0 s8e1
+                                                                                                      :ARG1 (s8c1 / place)))))))
               :op2 (s8v1 / vyjet-002
                            :aspect performance
                            :modal-strength full-affirmative
@@ -573,7 +585,6 @@ Words: Dostali jsme pořadí ,  rozvrh ,  kdy odjedeme ,  a  za dva dny jsme vyj
                                                 :op1 (s8e2 / event
                                                              :aspect activity
                                                              :modal-strength full-affirmative
-                                                             :quote s8s
                                                              :undergoer (s8c2 / person
                                                                                 :refer-number plural
                                                                                 :part s8e1)
@@ -582,7 +593,6 @@ Words: Dostali jsme pořadí ,  rozvrh ,  kdy odjedeme ,  a  za dva dny jsme vyj
                                                 :op2 (s8e3 / event
                                                              :aspect activity
                                                              :modal-strength full-affirmative
-                                                             :quote s8s
                                                              :undergoer (s8c3 / person
                                                                                 :refer-number plural
                                                                                 :part s8e1)
@@ -597,6 +607,8 @@ s8d1: 1-2
 s8i1: 4-4
 s8p1: 3-3
 s8r1: 5-5,7-7
+s8r2: 0-0
+s8p2: 0-0
 s8o1: 8-8
 s8c1: 0-0
 s8e1: 0-0
@@ -648,8 +660,15 @@ Words: V  Budějovicích jsme nasedli do přeplněného ,  natřískaného vlaku
                                           :name (s9b3 / name :op1 "Budějovice"))
                            :ARG1 (s9v1 / vlak
                                          :refer-number singular
-                                         :mod (s9p1 / přeplněný)
-                                         :mod (s9n2 / natřískaný))
+                                         :ARG1-of (s9p1 / přeplnit-002
+                                                          :aspect generic
+                                                          :modal-strength full-affirmative
+                                                          :ARG2 (s9p3 / person
+                                                                        :refer-number plural))
+                                         :undergoer-of (s9n2 / natřískat
+                                                          :aspect generic
+                                                          :modal-strength full-affirmative
+                                                          :theme s9p3))
                            :ARG0 (s9e1 / person
                                          :refer-number plural
                                          :refer-person 1st))
@@ -678,6 +697,7 @@ s9b1: 1-2
 s9b3: 0-0
 s9v1: 5-5,9-9
 s9p1: 6-6
+s9p3: 0-0
 s9n2: 8-8
 s9e1: 0-0
 s9a2: 14-14
@@ -725,7 +745,6 @@ Words: To jsme se s  Brožíkem nasmáli ,  když jsme se potkali v  Terezíně 
                                  :op1 (s10p1 / potkat-001
                                                :aspect performance
                                                :modal-strength full-affirmative
-                                               :quote s10s
                                                :ARG0 s10e1
                                                :ARG1 s10e1
                                                :manner (s10v1 / vzájemně)
@@ -736,7 +755,6 @@ Words: To jsme se s  Brožíkem nasmáli ,  když jsme se potkali v  Terezíně 
                                  :op2 (s10p2 / připomenout-002
                                                :aspect performance
                                                :modal-strength full-affirmative
-                                               :quote s10s
                                                :ARG0 s10p0
                                                :ARG2 s10b1
                                                :ARG1 (s10e2 / event)))))
@@ -902,7 +920,6 @@ Words: Tak udělal ,  že omdlel a  já jsem říkal :  "  Prosím vás ,  promi
                              :ARG1 (s13o1 / omdlít-001
                                             :aspect performance
                                             :modal-strength full-affirmative
-                                            :quote s13s
                                             :ARG0 s13e1))
                :op2 (s13r1 / říkat-007
                              :aspect activity
@@ -1176,7 +1193,6 @@ Words: Slyšel jsem že Benda zemřel před pár roky .
                :ARG1 (s18z1 / zemřít-001
                               :aspect performance
                               :modal-strength full-affirmative
-                              :quote s18s1
                               :ARG1 (s18b1 / person
                                              :refer-number singular
                                              :wiki "Wiki-unknown"
@@ -1233,15 +1249,18 @@ Words: Z  Prahy jsme jeli do Blanska ,  kde skončila trať ,  protože byla roz
                               :place-of (s19s1 / skončit-005
                                                  :aspect performance
                                                  :modal-strength full-affirmative
-                                                 :quote s19s
                                                  :ARG1 (s19t1 / trať
-                                                                :refer-number singular
-                                                                :cause (s19b2 / have-mod-91
-                                                                                :aspect state
-                                                                                :modal-strength full-affirmative
-                                                                                :quote s19s
-                                                                                :ARG2 (s19r1 / rozbombardovaný))
-                                                                :ARG1-of s19b2)))))
+                                                                :refer-number singular)
+                                                 :cause (s19b2 / have-mod-91
+                                                                 :aspect state
+                                                                 :modal-strength full-affirmative
+                                                                 :ARG1 s19t1
+                                                                 :ARG2 (s19r1 / state
+                                                                                :result-of (s19r2 / rozbombardovat
+                                                                                                    :aspect generic
+                                                                                                    :modal-strength full-affirmative
+                                                                                                    :actor (s19e2 / entity)
+                                                                                                    :theme s19t1)))))))
 
 # alignment:
 s19s: 0-0
@@ -1256,6 +1275,8 @@ s19s1: 9-9
 s19t1: 10-10
 s19b2: 12-13
 s19r1: 14-14
+s19r2: 0-0
+s19e2: 0-0
 
 # document level annotation:
 (s19s0 / sentence
@@ -1345,8 +1366,13 @@ Words: Bylo totiž hodně lidí před námi ,  taky říkali ,  že vězni mají
                                             :aspect state
                                             :modal-strength full-affirmative
                                             :quote s21r1
-                                            :ARG1 (s21v1 / vězeň
-                                                           :refer-number plural)))))
+                                            :ARG1 (s21v1 / person
+                                                           :refer-number plural
+                                                           :ARG1-of (s21v2 / věznit-001
+                                                                        :aspect generic
+                                                                        :modal-strength full-affirmative
+                                                                        :ARG0 (s21p2 / person
+                                                                                   :refer-number plural)))))))
 
 # alignment:
 s21s: 0-0
@@ -1361,6 +1387,8 @@ s21r1: 9-9
 s21t2: 8-8
 s21m1: 11-11,13-14
 s21v1: 12-12
+s21v2: 0-0
+s21p2: 0-0
 
 # document level annotation:
 (s21s0 / sentence
@@ -1456,7 +1484,6 @@ Words: Už jsem byl sám ,  zase s  jinými ,  protože Abeles jel do Teplic a  
                                                           :op1 (s23j2 / jet-004
                                                                         :aspect activity
                                                                         :modal-strength full-affirmative
-                                                                        :quote s23s
                                                                         :ARG0 (s23a3 / person
                                                                                        :refer-number singular
                                                                                        :wiki "Wiki-unknown"
@@ -1468,7 +1495,6 @@ Words: Už jsem byl sám ,  zase s  jinými ,  protože Abeles jel do Teplic a  
                                                           :op2 (s23z2 / zůstat-005
                                                                         :aspect performance
                                                                         :modal-strength full-affirmative
-                                                                        :quote s23s
                                                                         :ARG0 s23a3
                                                                         :place (s23p1 / place
                                                                                         :refer-number singular
@@ -1533,7 +1559,6 @@ Words: Ještě s  nějakými kamarády jsem přespal v  hotelu Padovec u  nádra
                                :ARG1-of  (s24b1 / have-role-91
                                                     :aspect state
                                                     :modal-strength full-affirmative
-                                                    :quote s24s
                                                     :temporal (s24t1 / tehdy)
                                                     :ARG2 (s24a1 / azyl
                                                                    :refer-number singular
@@ -1584,7 +1609,6 @@ Words: Dostali jsme najíst ,  dostali jsme jakousi kartičku ,  na kterou jsme 
                             :ARG1 (s25n1 / najíst-se-001
                                            :aspect performance
                                            :modal-strength full-affirmative
-                                           :quote s25s
                                            :ARG0 s25e1))
               :op2 (s25d2 / dostat-001
                             :aspect performance
@@ -1598,7 +1622,6 @@ Words: Dostali jsme najíst ,  dostali jsme jakousi kartičku ,  na kterou jsme 
                                                                    :op1 (s25v1 / vyplatit-001
                                                                                  :aspect performance
                                                                                  :modal-strength full-affirmative
-                                                                                 :quote s25s
                                                                                  :ARG0 (s25p1 / person
                                                                                                 :refer-number plural
                                                                                                 :refer-person 3rd)
@@ -1608,7 +1631,6 @@ Words: Dostali jsme najíst ,  dostali jsme jakousi kartičku ,  na kterou jsme 
                                                                    :op2 (s25d3 / dostat-001
                                                                                  :aspect performance
                                                                                  :modal-strength full-affirmative
-                                                                                 :quote s25s
                                                                                  :ARG0 s25e1
                                                                                  :ARG1 (s25j2 / jídlo
                                                                                                 :refer-number singular)))))))

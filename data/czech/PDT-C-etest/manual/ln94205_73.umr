@@ -7,12 +7,15 @@ Words: Neuvěřitelné se snad stalo skutkem
 # sentence level graph:
 (s1p1 / publication-91
 	:ARG3 (s1t1 / thing
-		:refer-number singular)
+		    :refer-number singular)
 	:ARG1 (s1s1 / stát-se-001
-		:modal-strength partial-affirmative
-        	:ARG1 (s1e1 / event
-            		:mod (s1u1 / uvěřitelný
-               			:polarity -))
+		    :modal-strength partial-affirmative
+        	:ARG1 (s1e1 / thing
+            		    :ARG1-of (s1u1 / uvěřit-001
+               			:polarity -
+                        :aspect performance
+                        :modal-strength full-affirmative
+                        :ARG0 (s1p2 / person)))
         	:clausal-marker (s1s2 / snad)
         	:ARG2 (s1s3 / skutek
             		:refer-number singular)
@@ -25,6 +28,7 @@ s1u1: 1-1
 s1s2: 3-3
 s1s3: 5-5
 s1p1: 0-0
+s1p2: 0-0
 s1t1: 0-0
 
 # document level annotation:
@@ -145,7 +149,7 @@ Words: Prohlášení vůdců Irské republikánské armády (  IRA )  ,  vydané
                                     :name (s4n2 / name
             							:op1 "IRA")
             						:refer-number singular))))
-                    :ARG1 (s4e4 / entity))
+                    :ARG1 (s4e4 / event))
             :ARG1-of (s4v2 / vydat-006
             	:aspect performance
                 :modal-strength full-affirmative
@@ -181,6 +185,7 @@ s4a1: 3-5
 s4n1: 0-0
 s4a2: 7-7,22-22
 s4n2: 0-0
+s4e4: 0-0
 s4v2: 10-10
 s4v3: 11-11
 s4d1: 12-12
@@ -197,7 +202,8 @@ s4d2: 25-25
 # document level annotation:
 (s4s0 / sentence
     :coref ((s4o1 :subset-of s3t1)
-    	    (s4a1 :same-entity s2a1)))
+    	    (s4a1 :same-entity s2a1)
+            (s4e4 :same-event s4r2)))
 
 
 ################################################################################
@@ -515,17 +521,17 @@ Words: Chceme výrazně přispět k  vytvoření takových podmínek ,  které b
             :modal-strength full-affirmative
             :ARG0 s10p2
             :ARG1 (s10p6 / person
-                :quant all)
+                           :quant all)
             :ARG2 (s10o1 / orientovat-se-002
-        	:aspect activity
-        	:modal-strength partial-affirmative
-                :ARG1 (s10s1 / situace
-                    :mod (s10n1 / nový)
-                    :refer-number singular)
-                :ARG0 s10p2
-                :manner (s10a2 / and
-                    :op1 (s10r1 / rozhodně)
-                    :op2 (s10t2 / trpělivě)))))
+        	               :aspect activity
+        	               :modal-strength partial-affirmative
+                           :ARG1 (s10s1 / situace
+                                          :mod (s10n1 / nový)
+                                          :refer-number singular)
+                           :ARG0 s10p6
+                           :manner (s10a2 / and
+                                            :op1 (s10r1 / rozhodně)
+                                            :op2 (s10t2 / trpělivě)))))
 
 # alignment:
 s10a1: 14-14
@@ -567,44 +573,44 @@ Words: Oznámení o  bezpodmínečném klidu zbraní (  nikoliv trvalém ,  tak�
 	:aspect performance
 	:modal-strength full-affirmative
         :ARG1 (s11o1 / oznámit-001
-            :aspect performance
-	    :modal-strength full-affirmative
-            :ARG0 (s11e1 / entity)
-            :ARG1 (s11p4 / person)
-            :ARG2 (s11k1 / klid
-                :mod (s11b1 / bezpodmínečný)
-                :mod (s11z1 / zbraň
-                    :refer-number plural)
-                :refer-number singular
-            	:mod (s11t1 / trvalý
-                        :polarity -
-                        :reason-of (s11o2 / odvolat-003
-                        	:aspect performance
-                        	:modal-strength partial-affirmative
-                    		:ARG1 (s11p1 / příměří
-                        		:refer-number singular)
-                    		:ARG0 s11e1
-                    		:temporal (s11k2 / kdykoliv)))))
+                       :aspect performance
+	                   :modal-strength full-affirmative
+                       :ARG0 (s11e1 / entity)
+                       :ARG1 (s11p4 / person)
+                       :ARG2 (s11k1 / klid
+                                      :mod (s11b1 / bezpodmínečný)
+                                      :mod (s11z1 / zbraň
+                                                    :refer-number plural)
+                                     :refer-number singular
+            	                     :mod (s11t1 / trvalý
+                                                   :polarity -
+                                                   :reason-of (s11o2 / odvolat-003
+                        	                                           :aspect performance
+                        	                                           :modal-strength neutral-affirmative
+                    		                                           :ARG1 (s11p1 / příměří
+                        		                                                      :refer-number singular)
+                    		                                           :ARG0 s11e1
+                    		                                           :temporal (s11k2 / kdykoliv)))))
         :ARG0 s11e1
         :purpose (s11f1 / figurovat-001
-            :aspect state
-            :modal-strength neutral-affirmative
-            :ARG0 s11o1
-            :manner (s11t2 / thing
-            	:result-of (s11z2 / zpravit-001
-                        :aspect performance
-                        :modal-strength full-affirmative
-                        :ARG0 (s11p2 / person)
-                        :ARG1 (s11p3 / person)
-                        :ARG2 (s11e3 / entity)
-                :mod-of s11o1
-                :mod (s11h1 / hlavní)
-                :refer-number singular)
-            :ARG1 (s11r1 / relace
-                :mod (s11z3 / zpravodajský)
-                :mod (s11r2 / ranní)
-                :mod (s11a1 / americký)
-                :refer-number plural)))
+                          :aspect state
+                          :modal-strength neutral-affirmative
+                          :ARG0 s11o1
+                          :manner (s11t2 / thing
+            	                           :result-of (s11z2 / zpravit-001
+                                                               :aspect performance
+                                                               :modal-strength full-affirmative
+                                                               :ARG0 (s11p2 / person)
+                                                               :ARG1 (s11p3 / person)
+                                                               :ARG2 (s11e3 / entity))
+                                           :mod-of s11o1
+                                           :mod (s11h1 / hlavní)
+                                           :refer-number singular)
+                          :ARG1 (s11r1 / relace
+                                         :mod (s11z3 / zpravodajský)
+                                         :mod (s11r2 / ranní)
+                                         :mod (s11a1 / americký)
+                                         :refer-number plural)))
 
 # alignment:
 s11n1: 17-18
@@ -900,44 +906,44 @@ Words: Zároveň byl informován irský premiér Albert Reynolds ,  který o  p�
 
 # sentence level graph:
 (s16i1 / informovat-001
-	:aspect performance
-	:modal-strength full-affirmative
-        :clausal-marker (s16z1 / zároveň)
-        :ARG0 (s16p6 / person)
-        :ARG2 (s16p2 / příměří
-        	:refer-number singular)
-        :ARG1 (s16p4 / person
-        	:wiki "Q380182"
-            :name (s16n2 / name
-        		:op1 "Albert"
-        		:op2 "Reynolds")
-        	:ARG1-of (s16h1 / have-org-role-92
-                        :aspect state
-        		:modal-strength full-affirmative
-                        :ARG3 (s16p1 / premiér
-                        	:refer-number singular)
-                        :ARG2 (s16c1 / country
-                        	:refer-number singular
-                        	:wiki "Q27"
-                            :name (s16n1 / name
-                        		:op1 "Irsko")))
-            	:ARG0-of (s16z2 / zpravit-001
-            		:aspect performance
-            		:modal-strength full-affirmative
-                	:ARG2 s16p2
-                	:temporal (s16i3 / ihned)
-                	:ARG1 (s16p5 / person
-                		:refer-number singular
-                		:ARG1-of (s16h2 / have-org-role-92
-                        		:aspect state
-        				:modal-strength full-affirmative
-                        		:ARG3 (s16p3 / premiér
-                        			:refer-number singular)
-                        		:ARG2 (s16c2 / country
-                        			:refer-number singular
-                        			:wiki "Q145"
-                                    :name (s16n3 / name
-                        				:op1 "Británie")))))))
+	     :aspect performance
+	     :modal-strength full-affirmative
+         :clausal-marker (s16z1 / zároveň)
+         :ARG0 (s16p6 / person)
+         :ARG2 (s16p2 / příměří
+        	            :refer-number singular)
+         :ARG1 (s16p4 / person
+        	            :wiki "Q380182"
+                        :name (s16n2 / name
+        		                       :op1 "Albert"
+        		                       :op2 "Reynolds")
+        	            :ARG1-of (s16h1 / have-org-role-92
+                                          :aspect state
+        		                          :modal-strength full-affirmative
+                                          :ARG3 (s16p1 / premiér
+                        	                             :refer-number singular)
+                                          :ARG2 (s16c1 / country
+                        	                             :refer-number singular
+                        	                             :wiki "Q27"
+                                                         :name (s16n1 / name
+                        		                         :op1 "Irsko")))
+            	        :ARG0-of (s16z2 / zpravit-001
+            		                      :aspect performance
+            		                      :modal-strength full-affirmative
+                	                      :ARG2 s16p2
+                	                      :temporal (s16i3 / ihned)
+                	                      :ARG1 (s16p5 / person
+                		                                 :refer-number singular
+                		                                 :ARG1-of (s16h2 / have-org-role-92
+                        		                                           :aspect state
+        				                                                   :modal-strength full-affirmative
+                        		                                           :ARG3 (s16p3 / premiér
+                        			                                                      :refer-number singular)
+                        		                                                          :ARG2 (s16c2 / country
+                        			                                                                     :refer-number singular
+                        			                                                                     :wiki "Q145"
+                                                                                                         :name (s16n3 / name
+                        				                                                                 :op1 "Británie")))))))
 
 # alignment:
 s16i1: 2-3
@@ -1140,7 +1146,7 @@ Words: Odpověď britské vlády včera známa nebyla .
             		:aspect performance
             		:modal-strength full-affirmative
             		:ARG1 (s19p1 / person)
-                    :ARG2 (s19e2 / entity)
+                    :ARG2 (s19e1 / entity)
             		:ARG0 (s19g1 / government-organization
                    		:wiki "Q6063"
                         :name (s19n1 / name
@@ -1183,19 +1189,19 @@ Words: Odpověď by měla znamenat zrušení zákazu publicity pro Sinn Fein ,  
         	:result-of (s20o1 / odpovědět-003
             		:aspect performance
             		:modal-strength full-affirmative
-            		:ARG1 (s20p5 / person)
-                    :ARG2 (s20e7 / entity)
-            		:ARG0 (s20e6 / entity)))
+                    :ARG0 (s20p6 / person)
+                    :ARG1 (s20p5 / person)
+                    :ARG2 (s20e5 / entity)))
         :ARG2 (s20a1 / and
             :op1 (s20z2 / zrušit-001
             	:aspect performance
                 :modal-strength partial-affirmative
-                :ARG0 s20e6
+                :ARG0 s20p6
                 :ARG1 (s20s4 / state
                     :result-of (s20z3 / zakázat-001
                     	:aspect performance
                     	:modal-strength full-affirmative
-                    	:ARG0 s20e6
+                    	:ARG0 s20p6
                         :ARG2 (s20p4 / person )
                     	:ARG1 (s20d1 / dělat-publicitu-001
                     		:aspect performance
@@ -1213,7 +1219,7 @@ Words: Odpověď by měla znamenat zrušení zákazu publicity pro Sinn Fein ,  
                 :ARG1 (s20s1 / strana
                     :mod (s20t1 / tento)
                     :refer-number singular)
-                :ARG0 s20e6
+                :ARG0 s20p6
                 :goal (s20j1 / jednat-001
                     :aspect activity
                     :modal-strength partial-affirmative
@@ -1229,23 +1235,22 @@ Words: Odpověď by měla znamenat zrušení zákazu publicity pro Sinn Fein ,  
                             :name (s20n3 / name
                         		:op1 "Severní"
                         		:op2 "Irsko")))))
-            :op3 (s20s5 / state
-            	:result-of (s20u1 / ustoupit-001
+            :op3 (s20u1 / ustoupit-001
             		:aspect performance
                 	:modal-strength partial-affirmative
-                	:ARG0 s20e6
+                	:ARG0 s20p6
                 	:ARG1 s20s1
             		:clausal-marker (s20i2 / i)
-                	:manner (s20u2 / ústavně))
-                :mod (s20n1 / některý)
-                :refer-number plural)))
+                	:manner (s20u2 / ústavně)
+                    :manner (s20n1 / některý)
+                    :quant (s20m1 / more))))
 
 # alignment:
 s20z1: 2-4
 s20t3: 1-1
 s20o1: 0-0
 s20p5: 0-0
-s20e6: 0-0
+s20p6: 0-0
 s20a1: 24-24
 s20z2: 5-5
 s20z3: 0-0
@@ -1260,29 +1265,30 @@ s20t1: 13-13
 s20j1: 15-16
 s20e3: 0-0
 s20e4: 0-0
-s20e7: 0-0
+s20e5: 0-0
 s20s2: 17-17,19-19
 s20k1: 18-18
 s20b1: 20-21
 s20c1: 22-23
-s20s5: 28-28
-s20u1: 0-0
+s20u1: 28-28
 s20i2: 25-25
 s20u2: 27-27
 s20n1: 26-26
 s20n2: 0-0
 s20n3: 0-0
+s20m1: 0-0
 
 # document level annotation:
 (s20s0 / sentence
     :coref ((s20t3 :same-entity s19t1)
     	    (s20o1 :same-event s19o1)
-    	    (s20e6 :same-entity s19g1)
+    	    (s20p6 :same-entity s19g1)
+            (s20p5 :same-entity s19p1)
     	    (s20e5 :same-entity s19e1)
-        (s20p3 :same-entity s18p6)
-        (s20s1 :same-entity s20p3)
-        (s20s1 :subset-of s20e4)
-        (s20e6 :subset-of s20e3)))
+            (s20p3 :same-entity s18p6)
+            (s20s1 :same-entity s20p3)
+            (s20s1 :subset-of s20e4)
+            (s20p6 :subset-of s20e3)))
 
 
 ################################################################################
@@ -1381,7 +1387,7 @@ s22p1: 20-20
 
 # document level annotation:
 (s22s0 / sentence
-    :coref ((s22g1 :same-entity s20e6)
+    :coref ((s22g1 :same-entity s20p6)
             (s22r1 :same-event s20o1)
             (s22s1 :same-entity s10s1)))
 
@@ -1564,12 +1570,11 @@ Words: Převládá názor ,  že loajalisté si nebudou moci dovolit žádnou ak
 (s25p1 / převládat-001
 	:aspect state
 	:modal-strength full-affirmative
-        :ARG0 (s25n1 / názor
-            :refer-number singular
-            :ARG1-of (s25i3 / identity-91
-            	:aspect state
-            	:modal-strength full-affirmative
-            	:ARG2 (s25d1 / dovolit-si-002
+        :ARG0 (s25n1 / mít-názor-039
+            :aspect state
+            :modal-strength full-affirmative
+            :ARG0 (s25p7 / person)
+            :ARG1 (s25d1 / dovolit-si-002
             		:aspect performance
             		:modal-strength partial-negative
             		:ARG0 (s25l1 / loajalista
@@ -1610,12 +1615,12 @@ Words: Převládá názor ,  že loajalisté si nebudou moci dovolit žádnou ak
                             					:modal-strength full-affirmative
                             					:ARG0 (s25p6 / person))
                                 			:refer-number plural)
-                            			:refer-number singular)))))))
+                            			:refer-number singular))))))
 
 # alignment:
 s25p1: 1-1
 s25n1: 2-2
-s25i3: 0-0
+s25p7: 0-0
 s25d1: 4-4,6-9
 s25l1: 5-5
 s25p4: 10-11
