@@ -651,7 +651,7 @@ s12d2: 9-9
 # document level annotation:
 (s12s0 / sentence
     :temporal ((root :depends-on s12r1)                  # timeex = budoucí říjen
-               (document-creation-time :contained s12d2) # timeex = dosud (celé období před document-creation-time) ... BYLO overlap, ale to nedávalo smysl se zahájením zkázy po "dosud"
+               (document-creation-time :contains s12d2) # timeex = dosud (celé období před document-creation-time)
                (s12d2 :after s12z1)                    # doposud byla úspěšná, PAK zahájením (zkázy)
                (s12d2 :after s12z2)                    # doposud byla úspěšná, PAK zkáza
                (s12d2 :after s12p1)                    # doposud byla úspěšná, pak prohlášení
@@ -1822,7 +1822,7 @@ s30c1: 12-12
 
 # document level annotation:
 (s30s0 / sentence
-    :temporal ((document-creation-time :before s30z1) # zatím ... období mezi "debatou" a document-creation-time???
+    :temporal ((document-creation-time :contains s30z1) # zatím ... období mezi "debatou" a document-creation-time???
                (s21m1 :after s30z1)     # zatím = od srpna doteď
                (s30z1 :contained s30d1) # dokázal v období "zatím"
                (s30d1 :overlap s30v1)   # dokázal využít (complement-taking)
@@ -2794,5 +2794,3 @@ s43p3: 12-12
                (s43n1 :before s43v1)   # víra před nedůvěrou ... HH
                (s43p1 :overlap s43n1)) # nedůvěru platí v době přenášení ... HH s43n1 :overlap s43p1
     :coref ((s43m1 :same-entity s42e1)))
-
-
