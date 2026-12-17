@@ -35,7 +35,7 @@ s1p3: 0-0
 
 # document level annotation:
 (s1s0 / sentence
-    :temporal ((document-creation-time :before s1z1) # ukotvuju predikát (bez timeexpr.)
+    :temporal ((document-creation-time :before s1z1) # ukotvuju predikát (bez time expr.)
                (s1k1 :contained s1z1)  # zničení je subevent kampaně
                (s1k1 :after s1v1)))    # kampaň předchází volbám (jen pokud je jen 1 kolo??)
 
@@ -91,7 +91,7 @@ s2e4: 0-0
 
 # document level annotation:
 (s2s0 / sentence
-    :temporal ((s1z1 :overlap s2n1) # ukotvuju predikát k předchozímu (bez timeexpr.)
+    :temporal ((s1z1 :overlap s2n1) # ukotvuju predikát k předchozímu (bez time expr.)
                (document-creation-time :before s2n1)   # ukotvuju predikát k document-creation-time, protože overlap není dostatečný
                (s2n1 :overlap s2z1) # nastává zvrat (anotuje se sloveso; nikoli event, která je :ARG0-of)
                (s2z1 :before s2c1)  # před zvratem nebyl čekán
@@ -157,7 +157,7 @@ s4z1: 2-2
 
 # document level annotation:
 (s4s0 / sentence
-    :temporal ((s4s2 :after s2z1)  # ukotvuju predikát k předchozímu (bez timeexpr.) s4s2=say-91 způsobila zvrat s2z1
+    :temporal ((s4s2 :after s2z1)  # ukotvuju predikát k předchozímu (bez time expr.) s4s2=say-91 způsobila zvrat s2z1
                (s4m1 :contained s4s2))) # mít skrupule subevent 4s2=say-91
 
 
@@ -254,7 +254,7 @@ s5z3: 8-8
 
 # document level annotation:
 (s5s0 / sentence
-    :temporal (#(s4s2 :overlap s5r1)   # ukotvuju predikát k předchozému (bez timeexpr.) ... NEANOTOVAT, protože jde o koreferenci
+    :temporal (#(s4s2 :overlap s5r1)   # ukotvuju predikát k předchozému (bez time expr.) ... NEANOTOVAT, protože jde o koreferenci
                (document-creation-time :before s5r1)     # ukotvuju predikát l document-creation-time, protože overlap není dostatečný
                (s5r4 :contained s5r1)  # věty řekl během rozhovoru s5r1 (=uvozovací reporting verb)
                (s5h1 :contained s5r1)  # RR je ministrem během rozhovoru
@@ -313,7 +313,7 @@ s6t2: 6-6
 
 # document level annotation:
 (s6s0 / sentence
-    :temporal ((document-creation-time :depends-on s6v2) # víkend (timeex - superstruktura)
+    :temporal ((document-creation-time :depends-on s6v2) # víkend (time expr. - superstruktura)
                (s6v2 :contained s6d1)  # debata byla o víkendu
                (s6v2 :contained s6b1)  # že nebyla tajná se stalo o víkendu
                (s6d1 :overlap s6b1)    # že nebyla tajná bylo během debaty
@@ -374,7 +374,7 @@ s7i1: 15-15
 
 # document level annotation:
 (s7s0 / sentence
-    :temporal ((document-creation-time :before s7p1)     # předtím (timeex - superstruktura) ... celé období ohrančené shora debatou
+    :temporal ((document-creation-time :before s7p1)     # předtím (time expr. - superstruktura) ... celé období ohrančené shora debatou
                (s7p1 :overlap s7b1)   # byl zapnutý v celé době "předtím" i během debaty
                (document-creation-time :before s7b1)     # ukotven predikát (stav "byl zapnutý") k document-creation-time, overlap nestačí
                (s7p1 :contained s7z2) # zapnutí je ukotveno termínem "předtím"
@@ -462,9 +462,9 @@ s8t1: 18-18
 
 # document level annotation:
 (s8s0 / sentence
-    :temporal ((s6d1 :overlap s8v1) # vyslechli v debatě - ukotvuju predikát k předchozému (bez timeexpr.)
+    :temporal ((s6d1 :overlap s8v1) # vyslechli v debatě - ukotvuju predikát k předchozému (bez time expr.pr.)
                (document-creation-time :before s8p1)   # ukotvuju predikát k document-creation-time, protože overlap není dostatečný
-               (s6d1 :overlap s8p1) # posloužil v debatě - ukotvuju predikát k předchozému (bez timeexpr.)
+               (s6d1 :overlap s8p1) # posloužil v debatě - ukotvuju predikát k předchozému (bez time expr.pr.)
                (document-creation-time :before s8v1)   # ukotvuju predikát k document-creation-time, protože overlap není dostatečný
                (s6d1 :overlap s8p3) # přenos se překrýval s debatou
                (s8v1 :overlap s8v2) # vyznání se překrývá s vyslechnutím
@@ -505,7 +505,7 @@ s9p1: 3-5
 
 # document level annotation:
 (s9s0 / sentence
-    :temporal ((s8v1 :after s9z1) # podal demisi poté, co si diváci vyslechli debatu ...  ukotvuju predikát (bez timeexpr.)
+    :temporal ((s8v1 :after s9z1) # podal demisi poté, co si diváci vyslechli debatu ...  ukotvuju predikát (bez time expr.pr.)
                (document-creation-time :before s9z1) # ukotvuju predikát k document-creation-time, protože overlap není dostatečný
                (s9p1 :overlap s9z1)) # coplement-taking predicate and its complement (nezbylo než podat)
     :coref ((s9r1 :same-entity s8m2)))
@@ -532,7 +532,7 @@ s10e2: 0-0
 # document level annotation:
 (s10s0 / sentence
     :temporal ((document-creation-time :before s10e1)    # ukotvuju predikát k document-creation-time, protože overlap není dostatečný
-               (s9p1 :overlap s10e1)) # ukotvuju predikát k předchozému (bez timeexpr.)
+               (s9p1 :overlap s10e1)) # ukotvuju predikát k předchozému (bez time expr.pr.)
     :coref ((s10e2 :same-event s9p1)))
 
 
@@ -558,7 +558,7 @@ s11s1: 3-4
 
 # document level annotation:
 (s11s0 / sentence
-    :temporal ((s11b1 :after s10e1)))  # ukotvuju predikát k předchozému (bez timeexpr.)
+    :temporal ((s11b1 :after s10e1)))  # ukotvuju predikát k předchozému (bez time expr.pr.)
 
 
 ################################################################################
@@ -650,8 +650,8 @@ s12d2: 9-9
 
 # document level annotation:
 (s12s0 / sentence
-    :temporal ((root :depends-on s12r1)                  # timeex = budoucí říjen
-               (document-creation-time :contains s12d2) # timeex = dosud (celé období před document-creation-time)
+    :temporal ((root :depends-on s12r1)                  # time expr. = budoucí říjen
+               (document-creation-time :contains s12d2) # time expr. = dosud (celé období před document-creation-time)
                (s12d2 :after s12z1)                    # doposud byla úspěšná, PAK zahájením (zkázy)
                (s12d2 :after s12z2)                    # doposud byla úspěšná, PAK zkáza
                (s12d2 :after s12p1)                    # doposud byla úspěšná, pak prohlášení
@@ -725,7 +725,7 @@ s13e2: 0-0
 
 # document level annotation:
 (s13s0 / sentence
-    :temporal ((s12p1 :after s13u1) # uvítání esa následuje po prohlášení (= to je to eso s13e2) ...  ukotvuju predikát k předchozému (bez timeexpr.)
+    :temporal ((s12p1 :after s13u1) # uvítání esa následuje po prohlášení (= to je to eso s13e2) ...  ukotvuju predikát k předchozému (bez time expr.pr.)
                (s13u1 :before s13e2 ) #  napřed dostala eso a pak ho uvítala
                (s13u1 :before s13d1)) # napřed dostala eso a pak ho uvítala
     :coref ((s13e2 :same-event s12p1)
@@ -1124,8 +1124,8 @@ s18p8: 0-0
 
 # document level annotation:
 (s18s0 / sentence
-    :temporal ((s15c2 :after s18v1)  # vedení nastalo po červenci 1994 ... kvůli timeex (ALE vyplývá to z (s17z2 :after s18v1))
-               (s17s1 :after s18v1)  # vedení nastalo po stoupnutí živ. úrovně ... kvůli timeex (ALE vyplývá to z (s17z2 :after s18v1))
+    :temporal ((s15c2 :after s18v1)  # vedení nastalo po červenci 1994 ... kvůli time expr. (ALE vyplývá to z (s17z2 :after s18v1))
+               (s17s1 :after s18v1)  # vedení nastalo po stoupnutí živ. úrovně ... kvůli time expr. (ALE vyplývá to z (s17z2 :after s18v1))
                (s17z2 :after s18v1)  # vedení nastalo po zvýšení popularity 1994
                (s18v1 :contained s18p1) # průzkumy se děly v době vedení
                (s18p1 :overlap s18m2)   # mínění se překrývá s průzkumy
@@ -1181,7 +1181,7 @@ s19p1: 14-14
 
 # document level annotation:
 (s19s0 / sentence
-    :temporal ((root :depends-on s19r1) # timeex ... 3. říjen = den voleb
+    :temporal ((root :depends-on s19r1) # time expr. ... 3. říjen = den voleb
                (s19r1 :before s19z1)    # zdálo se před říjnem (tedy před volbami)
                (s17z2 :after s19z1)     # zdálo se po zvýšení popularity
                (s18p1 :overlap s19z1)   # zdálo se v průzkumech
@@ -1223,7 +1223,7 @@ s20z3: 3-3,7-8
 
 # document level annotation:
 (s20s0 / sentence
-    :temporal ((root :depends-on s20s1)  # timeex
+    :temporal ((root :depends-on s20s1)  # time expr.
                (s20s1 :contained s20k1) # konec je v srpnu
                (s20s1 :overlap s20z3))  # zvyšuje se v srpnu a dál ... !!! fázové sloveso
     :coref ((s20i1 :same-entity s16i2)))
@@ -1293,12 +1293,12 @@ s21e2: 0-0
 
 # document level annotation:
 (s21s0 / sentence
-    :temporal ((document-creation-time :before s21m1)  # timex tento měsíc = srpen 1994 #(s20s1 :overlap s21m1)  # tento měsíc je srpen ... NEANOTOVAT, protože jde o koreferenci
-               (s21m1 :contained s21d1) # dosáhla (o inflaci) za tento měsíc
-               (s21m1 :overlap s21o1)   # ocitnout se tento měsíc
+    :temporal (#(document-creation-time :before s21m1)  # unlocatable timex (duration) za tento měsíc; ALE tento měsíc = srpen 1994 #(s20s1 :overlap s21m1)  # tento měsíc je srpen ... NEANOTOVAT, protože jde o koreferenci
+               (s20s1 :contained s21d1) # dosáhla (o inflaci) za tento měsíc
+               (s20s1 :overlap s21o1)   # ocitnout se tento měsíc
                (s16z1 :overlap s21i1)   # Cardoso jako duchovní otec (reformy = zavedení realu)
                (s21o1 :overlap s21o3))  # ocitnout se a ohrožení se překrývá
-    :coref ((s21m1 :same-entity s20s1)  # za měsíc = srpen
+    :coref ((s21m1 :same-entity s20s1) # za měsíc = srpen
             (s21e1 :same-entity s20i1)
             (s21m2 :same-entity s16r1)
             (s21c1 :same-entity s18e3)))
@@ -1325,7 +1325,7 @@ s22b1: 3-6
 
 # document level annotation:
 (s22s0 / sentence
-    :temporal ((s21m1 :after s22b1))  # bil na poplach po srpnu 1994
+    :temporal ((s20s1 :after s22b1))  # bil na poplach po srpnu 1994
     :coref ((s22d1 :same-entity s19d1)))
 
 
@@ -1371,8 +1371,8 @@ s23c1: 9-9
 
 # document level annotation:
 (s23s0 / sentence
-    :temporal ((s21m1 :after s23v1)  # využití bylo po srpnu 1994
-               (s21m1 :after s23u1)) # upravování bylo po srpnu 1994
+    :temporal ((s20s1 :after s23v1)  # využití bylo po srpnu 1994
+               (s20s1 :after s23u1)) # upravování bylo po srpnu 1994
     :coref ((s23m2 :same-entity s15m1)
             (s23r1 :same-entity s15r1)))
 
@@ -1450,9 +1450,9 @@ s24e4: 0-0
 
 # document level annotation:
 (s24s0 / sentence
-    :temporal ((s21m1 :after s24p1)     # podvod po srpnu 1994
-               (s21m1 :after s24p3)     # podpora po srpnu 1994
-               (s21m1 :after s24p2)     # porušil po srpnu 1994
+    :temporal ((s20s1 :after s24p1)     # podvod po srpnu 1994
+               (s20s1 :after s24p3)     # podpora po srpnu 1994
+               (s20s1 :after s24p2)     # porušil po srpnu 1994
                (document-creation-time :before s24p5)  # ??? předpisy byly vydány dříve, než o čem se tu píše
                (s14k1 :overlap s24k2)   # s24k2=kandidovat (jeden kandidát) se překrývá s s14k1 = obecně vést-kampaň (v zákonech; ne tato konkrétní)
                (s14k1 :overlap s24k4))  # s24k4=kandidovat (ze všech kandidátů) se překrývá s s14k1 = obecně vést-kampaň (v zákonech; ne tato konkrétní)
@@ -1496,8 +1496,8 @@ s25p2: 8-9
 
 # document level annotation:
 (s25s0 / sentence
-    :temporal ((s21m1 :after s25p1)  # počítal po srpnu 1994
-               (s21m1 :after s25d1)  # nedozví se po srpnu 1994
+    :temporal ((s20s1 :after s25p1)  # počítal po srpnu 1994
+               (s20s1 :after s25d1)  # nedozví se po srpnu 1994
                (s25p2 :overlap s23u1)) # podvod se překrývá s úpravami čísel
     :coref ((s25e1 :same-entity s24e1)
             (s25v1 :same-entity s24c1)
@@ -1554,7 +1554,7 @@ s26o2: 13-13
 
 # document level annotation:
 (s26s0 / sentence
-    :temporal ((s21m1 :after s26p1)  # počítal po srpnu 1994
+    :temporal ((s20s1 :after s26p1)  # počítal po srpnu 1994
                (s26p1 :overlap s26m1)) # ?? mít přístup se překrývý s počítáním ... k čemu jinému ??
     :coref ((s26p1 :same-event s25p1)
             (s26d1 :same-event s26d1)
@@ -1593,7 +1593,7 @@ s27p2: 0-0
 
 # document level annotation:
 (s27s0 / sentence
-    :temporal ((s21m1 :after s27p1)    # nepomyslel po srpnu 1994
+    :temporal ((s20s1 :after s27p1)    # nepomyslel po srpnu 1994
                (s6v2 :contained s27z1)) # zapomenutí mikrofonu bylo o víkendu (= debata s přítelem)
     :coref ((s27m1 :same-entity s8m1)
             (s27e1 :same-entity s26e3)
@@ -1823,7 +1823,7 @@ s30c1: 12-12
 # document level annotation:
 (s30s0 / sentence
     :temporal ((document-creation-time :contains s30z1) # zatím ... období mezi "debatou" a document-creation-time???
-               (s21m1 :after s30z1)     # zatím = od srpna doteď
+               (s20s1 :after s30z1)     # zatím = od srpna doteď
                (s30z1 :contained s30d1) # dokázal v období "zatím"
                (s30d1 :overlap s30v1)   # dokázal využít (complement-taking)
                (s12k1 :overlap s30k1)   # kandidovat se překrývá s kampaní (jako ve větě 12)  (bylo contained)
@@ -1900,10 +1900,10 @@ s31p5: 0-0
 
 # document level annotation:
 (s31s0 / sentence
-    :temporal ((s21m1 :after s31z1)     # žádá po srpnu
+    :temporal ((s20s1 :after s31z1)     # žádá po srpnu
                (s19r1 :contained s31v1) # volit se bude v říjnu
                (s31z1 :after s31z2)     # zrušení po žádosti
-               (s21m1 :after s31p1)     # podvod se stal po srpnu (v souladu s v 24)??
+               (s20s1 :after s31p1)     # podvod se stal po srpnu (v souladu s v 24)??
                (s12k1 :contained s31k2)) # kandiduje v kampani
     :coref ((s31e1 :same-entity s30d2)
             (s31c1 :same-entity s24k1)
@@ -2794,3 +2794,5 @@ s43p3: 12-12
                (s43n1 :before s43v1)   # víra před nedůvěrou ... HH
                (s43p1 :overlap s43n1)) # nedůvěru platí v době přenášení ... HH s43n1 :overlap s43p1
     :coref ((s43m1 :same-entity s42e1)))
+
+
